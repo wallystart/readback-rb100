@@ -70,8 +70,9 @@ Do not read the other files unless the user asks.
 ### Mode: write
 1. State the task in one sentence (R1).
 2. List the terms that you will use. Use TERMS.md if it exists.
-3. Write the text in Readback.
+3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`.
 4. Run the mode `review` on your own text. Fix each `meaning` finding.
+5. After the text, list each `[ASSUMED]` value. Ask the user to confirm each one.
 
 ## Output
 

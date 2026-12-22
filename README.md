@@ -13,7 +13,8 @@ After:       Check each source value against the reference mappings.
              If a source value has 2 or more target values, report the source value. Stop.
 ```
 
-The skill does not invent the values. It asks, or it marks them `[VALUE NEEDED]`. The author wrote the answers.
+In `review` and `rewrite`, the skill does not invent values. It asks, or it marks them `[VALUE NEEDED]`. The author wrote the answers.
+In `write`, the skill can choose a value, and it marks each choice as an assumption.
 
 ## Why
 
@@ -87,7 +88,7 @@ one column for each language, one column for the identifier in code.
 ## Does it work?
 
 We ran four small tests. All model runs used Claude models: Haiku, Sonnet, and Opus. Each run used a new session.
-The method, the prompts, and the results are in [`tests/`](tests/). The raw outputs of tests 1 to 3 are not published.
+The method, the prompts, and the results are in [`tests/`](tests/). The repo does not publish the raw outputs of the tests.
 
 1. **Vague prompt against Readback prompt.** Haiku read each prompt 3 times. With the vague prompt, the 3 runs read
    3 different tasks. With the Readback prompt, the 3 runs gave the same steps and stop conditions.
@@ -99,10 +100,15 @@ The method, the prompts, and the results are in [`tests/`](tests/). The raw outp
    The final run lost 0 requirements and invented 0 values. The first run added 1 requirement, and we fixed the skill.
    On 2 clear texts, the first review gave 8 and 4 meaning findings, with noise. We changed the skill with these
    same texts. After the change, the review gave 5 and 2. Opus called the result "mostly useful, with mild annoyance".
-4. **External audit.** A separate Claude Code session wrote 4 new texts and tested the skill on them.
-   The spec rewrite lost 0 of 18 requirements. On a clear runbook, the auditor judged 3 of 5 meaning findings
-   as real gaps and 2 as noise. On a vague prompt, the rewrite stopped Haiku from inventing a threshold in 3 of 3 runs.
-   The same rewrite weakened 3 of 15 requirements, and the skill did not report it.
+4. **Two audits by a separate Claude Code session that the author started.** It is not an independent third party.
+   Each audit wrote 4 new texts and tested the skill on them.
+   - First audit (v0.3): the spec rewrite lost 0 of 18 requirements. On a clear runbook, the auditor judged 3 of 5
+     meaning findings as real gaps and 2 as noise. On a vague prompt, the rewrite stopped Haiku from inventing a
+     threshold in 3 of 3 runs. The same rewrite weakened 3 of 15 requirements, changed 1, and added 1. The skill
+     listed the 3 weakened requirements as open questions, not as weakened.
+   - Second audit (v0.3.1): on a clear runbook, 1 of 3 meaning findings was noise. A second run on the same text gave
+     6 findings, and 3 of them were noise. On a vague prompt, the rewrite weakened 1 of 16 requirements. A data spec
+     had an undefined case that the skill did not find.
 
 The tests are small, and all of them use one family of models. Open problems are in [`tests/`](tests/).
 
@@ -111,7 +117,9 @@ The tests are small, and all of them use one family of models. Open problems are
 - It does not check the content against the facts. It checks if the text can be read in one way only.
   A data spec still needs a review by a person who knows the data.
 - On a text that is already clear, it finds less. That is the expected result.
-- It can report noise. In the external audit, 2 of 5 meaning findings on a clear text were noise.
+- It can report noise. In the audits, 1 to 3 meaning findings on a clear text were noise.
+- The results change between runs. Two runs on the same text gave 3 and 6 findings.
+- It can miss a case that the text does not define.
 - A rewrite can weaken a requirement without a report. Read the preservation check, and compare the rewrite with your original.
 
 ## Use it

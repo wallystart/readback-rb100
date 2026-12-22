@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.2 — 2026-12-22
+
+Fixes from the second audit. The rules did not change.
+
+- README: the audits are by a session that the author started, not by a third party. Results of the second audit. Results change between runs. The skill can miss an undefined case.
+- README: the claim "does not invent values" applies to `review` and `rewrite`. In `write`, the skill marks each chosen value as `[ASSUMED]`.
+- Fixes in `tests/audit/RESULTS.md` and `tests/README.md`.
+
 ## v0.3.1 — 2026-12-22
 
 Fixes from the external audit in `tests/audit/`. The rules did not change.

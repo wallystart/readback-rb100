@@ -12,7 +12,8 @@ Después:         Verifica cada valor de origen contra la tabla de referencia.
                  Si un valor de origen tiene 2 o más valores destino, informa el valor de origen. Detén la tarea.
 ```
 
-El skill no inventa los valores. Los pregunta, o los marca con `[VALUE NEEDED]`. El autor escribió las respuestas.
+En `review` y `rewrite`, el skill no inventa valores. Los pregunta, o los marca con `[VALUE NEEDED]`. El autor escribió las respuestas.
+En `write`, el skill puede elegir un valor, y marca cada elección como supuesto.
 
 ## Por qué
 
@@ -59,7 +60,7 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 ## ¿Funciona?
 
 Hicimos cuatro pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada lectura corrió en una sesión nueva.
-El método, los prompts y los resultados están en [`tests/`](tests/). Las salidas completas de las pruebas 1 a 3 no están publicadas.
+El método, los prompts y los resultados están en [`tests/`](tests/). El repo no publica las salidas completas de las pruebas.
 
 1. **Prompt vago contra prompt Readback.** Haiku leyó cada prompt 3 veces. Con el vago, las 3 lecturas entendieron 3 tareas distintas.
    Con Readback, las 3 dieron los mismos pasos y las mismas paradas. La firma de la función varió en 1 de 3 lecturas.
@@ -71,10 +72,15 @@ El método, los prompts y los resultados están en [`tests/`](tests/). Las salid
    La versión final no perdió requisitos ni inventó valores. La primera agregó 1 requisito, y corregimos el skill.
    En 2 textos claros, la primera revisión dio 8 y 4 hallazgos de significado, con ruido. Ajustamos el skill con esos
    mismos textos, y después dio 5 y 2.
-4. **Auditoría externa.** Otra sesión de Claude Code escribió 4 textos nuevos y probó el skill con ellos. La reescritura de una
-   spec no perdió ninguno de 18 requisitos. En un runbook claro, según el auditor, 3 de 5 hallazgos eran huecos reales y 2 eran ruido.
-   En un prompt vago, la reescritura evitó que Haiku inventara un umbral en 3 de 3 lecturas. Esa misma reescritura debilitó
-   3 de 15 requisitos, y el skill no lo informó.
+4. **Dos auditorías de otra sesión de Claude Code que inició el autor.** No es un tercero independiente.
+   Cada auditoría escribió 4 textos nuevos y probó el skill con ellos.
+   - Primera auditoría (v0.3): la reescritura de una spec no perdió ninguno de 18 requisitos. En un runbook claro, según el
+     auditor, 3 de 5 hallazgos eran huecos reales y 2 eran ruido. En un prompt vago, la reescritura evitó que Haiku inventara
+     un umbral en 3 de 3 lecturas. Esa reescritura debilitó 3 de 15 requisitos, cambió 1 y agregó 1. El skill listó los 3
+     debilitados como preguntas abiertas, no como debilitados.
+   - Segunda auditoría (v0.3.1): en un runbook claro, 1 de 3 hallazgos era ruido. Otra corrida sobre el mismo texto dio 6
+     hallazgos, y 3 eran ruido. En un prompt vago, la reescritura debilitó 1 de 16 requisitos. Una spec tenía un caso sin
+     definir que el skill no encontró.
 
 Las pruebas son chicas y usan una sola familia de modelos. Los problemas abiertos están en [`tests/`](tests/).
 
@@ -83,7 +89,9 @@ Las pruebas son chicas y usan una sola familia de modelos. Los problemas abierto
 - No compara el contenido con los hechos. Verifica si el texto tiene una sola lectura.
   Una spec de datos sigue necesitando la revisión de alguien que conozca los datos.
 - En un texto que ya es claro, encuentra menos. Es lo esperable.
-- Puede marcar ruido. En la auditoría externa, 2 de 5 hallazgos de significado en un texto claro eran ruido.
+- Puede marcar ruido. En las auditorías, de 1 a 3 hallazgos de significado en un texto claro eran ruido.
+- Los resultados cambian entre corridas. Dos corridas sobre el mismo texto dieron 3 y 6 hallazgos.
+- Puede no ver un caso que el texto no define.
 - Una reescritura puede debilitar un requisito sin informarlo. Lee la verificación de preservación y compara la reescritura con tu original.
 
 La especificación completa está en inglés: [`SPEC.md`](SPEC.md). Si este texto y el texto en inglés
