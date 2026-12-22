@@ -1,0 +1,7 @@
+# S2: sentences of more than 25 words.
+extends: occurrence
+message: "S2: this sentence has more than 25 words. Split it."
+level: warning
+scope: sentence
+max: 25
+token: \b(\w+)\b

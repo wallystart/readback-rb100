@@ -1,0 +1,127 @@
+# Readback (RB-100)
+
+**A controlled English for humans and AI agents.**
+Specification code: RB-100. Say "Readback". Cite "RB-100".
+One term, one meaning. One sentence, one instruction. Every answer reads back the task.
+
+```text
+Before:  Validate the curated mappings as needed and handle collisions properly.
+After:   Check each source value against the reference mappings.
+         If a source value has 2 or more target values, report the source value. Stop.
+```
+
+## Why
+
+In aviation, a pilot reads back each instruction from air traffic control. A wrong
+word can cause an accident. For this reason, aviation uses a controlled language.
+
+AI work has the same problem. You write an instruction. A model interprets it.
+If a word has two meanings, the model chooses one. A strong model chooses well
+more frequently than a weak model. You find the error only when the output is wrong.
+
+Readback moves the work from the model to the text. A text in Readback has one
+interpretation. A small model and a large model read the same instructions.
+
+## What it covers
+
+| Profile | Text | Example |
+|---|---|---|
+| `docs` | Text for people | README, runbook, design doc |
+| `prompts` | Text for models | System prompt, SKILL.md, AGENTS.md |
+| `responses` | Text from models | Chat answer, agent report, PR summary |
+
+## The rules in one page
+
+| Group | Rules |
+|---|---|
+| **W — Words** | One term per concept. Define project terms. Use approved verbs. No vague words. Expand abbreviations. Exact values. |
+| **S — Sentences** | One instruction per sentence. 20 words or fewer. Start with the verb. Active voice. Condition first. No double negatives. |
+| **K — Keywords** | MUST, MUST NOT, SHOULD, SHOULD NOT, MAY. State defaults. State when to stop. State what is not allowed. |
+| **T — Structure** | Numbered steps. Notes out of steps. Each rule once. Inputs and outputs. Goal first. |
+| **R — Responses** | Read back the task. Keep the terms of the request. Label Confirmed, Assumption, Unknown. Say what you did not do. Result first. |
+
+- Compact rules (paste into any AI): [`readback.md`](readback.md)
+- Full spec with examples: [`SPEC.md`](SPEC.md)
+- Approved verbs: [`vocabulary/verbs.md`](vocabulary/verbs.md)
+- Words to avoid: [`vocabulary/avoid.md`](vocabulary/avoid.md)
+- Before and after: [`examples/`](examples/)
+
+## Use it
+
+Pick one option. Each option takes less than 2 minutes.
+
+### Any chat (Claude, ChatGPT, Gemini, Copilot Chat)
+
+1. Open [`readback.md`](readback.md). Copy all the text.
+2. Paste it into the custom instructions or the project instructions of your AI tool.
+
+To use it one time, paste the text at the start of the chat.
+
+### Repos with coding agents (Codex, Copilot, Cursor, Claude Code, and others)
+
+1. Copy [`readback.md`](readback.md) to the root of your repo.
+2. Copy the text of [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) into your `AGENTS.md`.
+   If you use `CLAUDE.md` or `.github/copilot-instructions.md`, paste it there.
+3. Optional: copy [`TERMS.template.md`](TERMS.template.md) to `TERMS.md`. Add your project terms.
+
+Many coding agents read `AGENTS.md`, for example Codex, Copilot, and Cursor.
+
+### GitHub Copilot, scoped instructions
+
+Copy [`adapters/copilot/readback.instructions.md`](adapters/copilot/readback.instructions.md)
+to `.github/instructions/` in your repo. Change `applyTo` to limit the files.
+
+### Tools that support Agent Skills (SKILL.md)
+
+Copy the folder [`skills/readback/`](skills/readback/) to the skills folder of your tool.
+For example, in Claude Code: `.claude/skills/readback/`. In the Claude app, zip the folder
+and add it as a skill.
+
+Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback".
+The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each problem with its rule ID.
+
+### Optional: lint with Vale
+
+[Vale](https://vale.sh) is a prose linter. You do not need it to use Readback.
+
+1. Install Vale.
+2. Copy [`tools/vale/styles/`](tools/vale/styles/) and [`tools/vale/.vale.ini`](tools/vale/.vale.ini) to your repo.
+3. Run `vale docs/`.
+
+The Vale rules find vague words, hidden strength (should, may), long sentences,
+passive voice, and double negatives. They cannot find two terms for one concept (W1).
+Use the skill or a review for W1. Do not lint `SPEC.md` and the `vocabulary/` files:
+they quote the words to avoid.
+
+## Mark a text as Readback
+
+Add this line at the end of a document or a prompt:
+
+```text
+Written in Readback (RB-100, v0.1), profile: prompts.
+```
+
+## Contribute
+
+Readback is a draft. To propose a change to a rule, open an issue with:
+
+1. The rule ID.
+2. A real text that the rule makes worse, or a real failure that no rule prevents.
+3. Your proposed text for the rule.
+
+To change the core rules, edit `readback.md`. Then run `python scripts/sync.py`.
+The script copies the rules to the skill and the Copilot adapter.
+
+## Credits
+
+Readback takes principles from ASD-STE100 Simplified Technical English and from
+ISO 24495-1 (plain language). The strength keywords adapt RFC 2119. Readback is
+not affiliated with ASD or ISO. Readback does not copy text from ASD-STE100.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+---
+
+Written in Readback (RB-100, v0.1), profile: docs.

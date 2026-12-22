@@ -1,0 +1,12 @@
+# K1 and section 3: lowercase modal verbs hide the strength of an instruction.
+extends: existence
+message: "K1: '%s' hides the strength. Use MUST, MUST NOT, SHOULD, SHOULD NOT, or MAY."
+level: warning
+ignorecase: false
+tokens:
+  - should
+  - might
+  - may
+  - could
+  - ought to
+  - try to

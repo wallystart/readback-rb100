@@ -1,0 +1,7 @@
+# S6: two negatives in one clause.
+extends: existence
+message: "S6: '%s' is a double negative. Write the positive form."
+level: warning
+ignorecase: false
+raw:
+  - \b(not|never|no)\b[^.;:\"]{0,30}\b(not|never|no)\b

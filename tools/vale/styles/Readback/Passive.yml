@@ -1,0 +1,7 @@
+# S4: a simple check for the passive voice.
+extends: existence
+message: "S4: '%s' looks passive. Name who does the action."
+level: suggestion
+ignorecase: true
+raw:
+  - \b(am|are|is|was|were|be|been|being)\s+\w+ed\b

@@ -1,0 +1,38 @@
+# W4: words that make the reader guess. See vocabulary/avoid.md.
+extends: existence
+message: "W4: '%s' is vague. See vocabulary/avoid.md for a replacement."
+level: warning
+ignorecase: true
+tokens:
+  - appropriate
+  - appropriately
+  - relevant
+  - applicable
+  - suitable
+  - as needed
+  - when needed
+  - if needed
+  - if necessary
+  - where applicable
+  - as required
+  - properly
+  - correctly
+  - correct
+  - ensure
+  - make sure
+  - handle
+  - deal with
+  - robust
+  - comprehensive
+  - seamless
+  - several
+  - various
+  - a few
+  - and so on
+  - leverage
+  - utilize
+  - simply
+  - obviously
+  - ideally
+  - preferably
+  - be careful

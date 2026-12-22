@@ -1,0 +1,11 @@
+# W4 and S5: frequency words hide a condition.
+extends: existence
+message: "S5: '%s' hides a condition. Write 'If <condition>, <action>.'"
+level: suggestion
+ignorecase: true
+tokens:
+  - sometimes
+  - usually
+  - often
+  - typically
+  - normally

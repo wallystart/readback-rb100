@@ -1,0 +1,11 @@
+# W4: unclear abbreviations and symbols.
+extends: existence
+message: "W4: '%s' is unclear. Write 'for example', 'that is', the full list, or 'A, B, or both'."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - \betc\.
+  - \be\.g\.
+  - \bi\.e\.
+  - \band/or\b
