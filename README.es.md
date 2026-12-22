@@ -3,13 +3,16 @@
 [English](README.md)
 
 **Un lenguaje controlado para personas y agentes de IA.**
-Un término, un significado. Una oración, una instrucción. Cada respuesta repite la tarea antes de empezar.
+Un término, un significado. Una oración, una instrucción. Antes de una tarea larga o riesgosa, la respuesta repite la tarea.
 
 ```text
-Antes:   Validá los mappings curados as needed y manejá las colisiones correctamente.
-Después: Verifica cada valor de origen contra la tabla de referencia.
-         Si un valor de origen tiene 2 o más valores destino, informa el valor de origen. Detén la tarea.
+Antes:           Validá los mappings curados as needed y manejá las colisiones correctamente.
+El skill pide:   ¿Qué es una colisión? ¿Qué hacés cuando encontrás una?
+Después:         Verifica cada valor de origen contra la tabla de referencia.
+                 Si un valor de origen tiene 2 o más valores destino, informa el valor de origen. Detén la tarea.
 ```
+
+El skill no inventa los valores. Los pregunta, o los marca con `[VALUE NEEDED]`. El autor escribió las respuestas.
 
 ## Por qué
 
@@ -41,7 +44,7 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 | Cualquier chat (Claude, ChatGPT, Gemini, Copilot Chat) | Pega [`lang/es/readback.es.md`](lang/es/readback.es.md) en las instrucciones del proyecto o al inicio del chat. |
 | Repos con agentes (Codex, Copilot, Cursor, Claude Code) | Copia `readback.md` y `lang/es/` al repo. Pega [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) en tu `AGENTS.md` y cambia `Prose language` a `es`. |
 | Herramientas con Agent Skills | Copia [`skills/readback/`](skills/readback/) a la carpeta de skills. El skill incluye el paquete de español. |
-| Vale (opcional) | Copia [`tools/vale/`](tools/vale/). El estilo `ReadbackES` revisa los archivos `*.es.md`. |
+| Vale (opcional) | Copia `tools/vale/.vale.ini` y la carpeta `tools/vale/styles/` a la raíz de tu repo, juntos. El estilo `ReadbackES` revisa los archivos `*.es.md`. Vale solo revisa listas de palabras: no reemplaza al skill. |
 
 ## Archivos del paquete de español
 
@@ -55,22 +58,33 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 
 ## ¿Funciona?
 
-Hicimos tres pruebas chicas, cada lectura en una sesión nueva. Detalles: [`tests/`](tests/).
+Hicimos cuatro pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada lectura corrió en una sesión nueva.
+El método, los prompts y los resultados están en [`tests/`](tests/). Las salidas completas de las pruebas 1 a 3 no están publicadas.
 
-- **Prompt vago contra prompt Readback.** Con el vago, 3 lecturas entendieron 3 tareas distintas. Con Readback, las 3 coincidieron.
-- **Misma información, estilo libre contra Readback.** La mayor parte de la mejora viene de la información que las reglas
-  obligan a escribir. El estilo igual cambió el flujo de control: las paradas en medio de un párrafo llegaron al código en
-  0 de 3 lecturas; en pasos numerados, en 3 de 3.
-- **El skill (v0.3).** Un revisor independiente comparó cada reescritura con su original: no se perdió ningún requisito
-  y no se inventó ningún valor. En textos que ya estaban bien escritos, la revisión encontró de 2 a 5 huecos reales.
+1. **Prompt vago contra prompt Readback.** Haiku leyó cada prompt 3 veces. Con el vago, las 3 lecturas entendieron 3 tareas distintas.
+   Con Readback, las 3 dieron los mismos pasos y las mismas paradas. La firma de la función varió en 1 de 3 lecturas.
+   La versión siguiente del prompt lo corrigió.
+2. **Misma información, estilo libre contra Readback.** Haiku, 3 lecturas por versión. La mayor parte de la mejora viene de la
+   información que las reglas obligan a escribir. El estilo igual cambió el flujo de control. Las paradas en medio de un párrafo
+   llegaron al código en 0 de 3 lecturas. En pasos numerados, en 3 de 3.
+3. **El skill.** Sonnet ejecutó el skill. Claude Opus comparó 1 de las 3 reescrituras, una spec de datos, con su original.
+   La versión final no perdió requisitos ni inventó valores. La primera agregó 1 requisito, y corregimos el skill.
+   En 2 textos claros, la primera revisión dio 8 y 4 hallazgos de significado, con ruido. Ajustamos el skill con esos
+   mismos textos, y después dio 5 y 2.
+4. **Auditoría externa.** Otra sesión de Claude Code escribió 4 textos nuevos y probó el skill con ellos. La reescritura de una
+   spec no perdió ninguno de 18 requisitos. En un runbook claro, según el auditor, 3 de 5 hallazgos eran huecos reales y 2 eran ruido.
+   En un prompt vago, la reescritura evitó que Haiku inventara un umbral en 3 de 3 lecturas. Esa misma reescritura debilitó
+   3 de 15 requisitos, y el skill no lo informó.
+
+Las pruebas son chicas y usan una sola familia de modelos. Los problemas abiertos están en [`tests/`](tests/).
 
 ## Qué no hace
 
-- No verifica si el contenido es correcto, solo si el texto se lee de una sola manera. Una spec de datos sigue necesitando
-  una revisión de alguien que conozca los datos.
+- No compara el contenido con los hechos. Verifica si el texto tiene una sola lectura.
+  Una spec de datos sigue necesitando la revisión de alguien que conozca los datos.
 - En un texto que ya es claro, encuentra menos. Es lo esperable.
-- Puede hacer preguntas que al autor le parecen obvias. El skill descarta un hallazgo si no puede nombrar dos lecturas
-  distintas, pero algunas quedan.
+- Puede marcar ruido. En la auditoría externa, 2 de 5 hallazgos de significado en un texto claro eran ruido.
+- Una reescritura puede debilitar un requisito sin informarlo. Lee la verificación de preservación y compara la reescritura con tu original.
 
 La especificación completa está en inglés: [`SPEC.md`](SPEC.md). Si este texto y el texto en inglés
 son distintos, vale el inglés.

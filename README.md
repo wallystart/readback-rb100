@@ -4,13 +4,16 @@
 
 **A controlled language for humans and AI agents.**
 Specification code: RB-100. Say "Readback". Cite "RB-100".
-One term, one meaning. One sentence, one instruction. Every answer reads back the task.
+One term, one meaning. One sentence, one instruction. Before a long or risky task, the answer reads back the task.
 
 ```text
-Before:  Validate the curated mappings as needed and handle collisions properly.
-After:   Check each source value against the reference mappings.
-         If a source value has 2 or more target values, report the source value. Stop.
+Before:      Validate the curated mappings as needed and handle collisions properly.
+Skill asks:  What is a collision? What do you do when you find one?
+After:       Check each source value against the reference mappings.
+             If a source value has 2 or more target values, report the source value. Stop.
 ```
+
+The skill does not invent the values. It asks, or it marks them `[VALUE NEEDED]`. The author wrote the answers.
 
 ## Why
 
@@ -57,7 +60,7 @@ The rules have two levels. **Meaning** rules: a violation can make two readers d
 - Approved verbs: [`vocabulary/verbs.md`](vocabulary/verbs.md)
 - Words to avoid: [`vocabulary/avoid.md`](vocabulary/avoid.md)
 - Before and after: [`examples/`](examples/)
-- Test results: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md)
+- Test results: [`tests/`](tests/)
 
 ## Other languages
 
@@ -69,8 +72,8 @@ Readback works in any language. Code stays in English. Prose uses one language p
 | Spanish | [`lang/es/`](lang/es/) | Complete |
 | Other | [`lang/_template/`](lang/_template/) | Contributions welcome |
 
-A language pack gives the approved verbs, the words to avoid, the strength keywords
-(DEBE, DEBERÍA, PUEDE in Spanish), and the accepted English loanwords ("el pipeline", "el commit").
+A language pack gives the approved verbs, the words to avoid, and the strength keywords (DEBE, DEBERÍA, PUEDE in Spanish).
+It also lists the accepted English loanwords, for example "el pipeline" and "el commit".
 
 A prompt in Spanish starts with one line:
 
@@ -83,29 +86,33 @@ one column for each language, one column for the identifier in code.
 
 ## Does it work?
 
-We ran three small tests. Each run used a new session without other context. Details: [`tests/`](tests/).
+We ran four small tests. All model runs used Claude models: Haiku, Sonnet, and Opus. Each run used a new session.
+The method, the prompts, and the results are in [`tests/`](tests/). The raw outputs of tests 1 to 3 are not published.
 
-- **Vague prompt against Readback prompt** (small model, 3 runs each). With the vague prompt, the 3 runs read
-  3 different tasks. With the Readback prompt, the 3 runs gave the same steps, stop conditions, and function.
-- **Same information, free style against Readback** (small model, 3 runs each). Most of the gain comes from the
-  information: the rules make the author write the facts that a model otherwise guesses. The style still changed
-  the result on control flow: stops in the middle of a paragraph reached the code in 0 of 3 runs; stops in
-  numbered steps, in 3 of 3.
-- **The skill itself** (v0.3). An independent reviewer compared each rewrite with its original: no requirement
-  lost, no value invented. On texts that were already well written, the review found 2 to 5 real gaps and no
-  invented problems. The reviewer called the result "mostly useful", and about 1 in 4 open questions "box-ticking".
+1. **Vague prompt against Readback prompt.** Haiku read each prompt 3 times. With the vague prompt, the 3 runs read
+   3 different tasks. With the Readback prompt, the 3 runs gave the same steps and stop conditions.
+   One detail still varied: the function signature, in 1 of 3 runs. The next version of the prompt fixed it.
+2. **Same information, free style against Readback.** Haiku, 3 runs each. Most of the gain comes from the information.
+   The rules make the author write the facts that a model otherwise guesses. The style still changed the control flow.
+   Stops in the middle of a paragraph reached the code in 0 of 3 runs. Stops in numbered steps reached it in 3 of 3.
+3. **The skill itself.** Sonnet ran the skill. Claude Opus compared 1 of the 3 rewrites, a data spec, with its original.
+   The final run lost 0 requirements and invented 0 values. The first run added 1 requirement, and we fixed the skill.
+   On 2 clear texts, the first review gave 8 and 4 meaning findings, with noise. We changed the skill with these
+   same texts. After the change, the review gave 5 and 2. Opus called the result "mostly useful, with mild annoyance".
+4. **External audit.** A separate Claude Code session wrote 4 new texts and tested the skill on them.
+   The spec rewrite lost 0 of 18 requirements. On a clear runbook, the auditor judged 3 of 5 meaning findings
+   as real gaps and 2 as noise. On a vague prompt, the rewrite stopped Haiku from inventing a threshold in 3 of 3 runs.
+   The same rewrite weakened 3 of 15 requirements, and the skill did not report it.
 
-The tests are small: a few tasks, two models, about 30 runs. Each test found gaps in the rules or the skill,
-and each gap became a change.
+The tests are small, and all of them use one family of models. Open problems are in [`tests/`](tests/).
 
 ## What it does not do
 
-- It does not check if the content is correct. It checks if the text can be read in one way only.
-  A review of a data spec still needs a person who knows the data. In our test on a real spec,
-  a domain review and a Readback review found different problems, and both were useful.
+- It does not check the content against the facts. It checks if the text can be read in one way only.
+  A data spec still needs a review by a person who knows the data.
 - On a text that is already clear, it finds less. That is the expected result.
-- It can ask questions that the author finds obvious. The skill drops a finding when it cannot name
-  two different readings, but some questions remain.
+- It can report noise. In the external audit, 2 of 5 meaning findings on a clear text were noise.
+- A rewrite can weaken a requirement without a report. Read the preservation check, and compare the rewrite with your original.
 
 ## Use it
 
@@ -148,17 +155,15 @@ The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each pro
 [Vale](https://vale.sh) is a prose linter. You do not need it to use Readback.
 
 1. Install Vale.
-2. Copy [`tools/vale/styles/`](tools/vale/styles/) and [`tools/vale/.vale.ini`](tools/vale/.vale.ini) to your repo.
-3. Run `vale docs/`.
+2. Copy the folder [`tools/vale/styles/`](tools/vale/styles/) and the file [`tools/vale/.vale.ini`](tools/vale/.vale.ini) to the root of your repo.
+   The config file and the `styles/` folder must be in the same folder.
+3. From the root of your repo, run `vale docs/`.
 
-The config checks English prose with the `Readback` style and files named `*.es.md` with
-the `ReadbackES` style. ReadbackES also finds English words inside Spanish sentences (L4),
-the impersonal "se" (ES2), and gerunds that chain actions (ES3).
+The config checks English prose with the `Readback` style, and files named `*.es.md` with the `ReadbackES` style.
 
-The Vale rules find vague words, hidden strength (should, may), long sentences,
-passive voice, and double negatives. They cannot find two terms for one concept (W1).
-Use the skill or a review for W1. Do not lint `SPEC.md` and the `vocabulary/` files:
-they quote the words to avoid.
+Vale only checks word lists and patterns. It finds the words in its lists, long sentences, and regular passive
+forms. It does not find irregular passives ("were sent"), two terms for one concept (W1), or most mixed-language
+sentences. Use the skill for a full review. Do not lint `SPEC.md` and the `vocabulary/` files: they quote the words to avoid.
 
 ## Mark a text as Readback
 

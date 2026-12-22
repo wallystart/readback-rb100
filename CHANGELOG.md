@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.1 — 2026-12-22
+
+Fixes from the external audit in `tests/audit/`. The rules did not change.
+
+- README: each claim now matches the test results. The tests name the models. The first example shows the question of the skill.
+- New `tests/README.md` with an index of the tests and a list of open problems.
+- Skill: a removed vague word stays as an open question. The preservation check compares strength words one by one. A prompt rewrite starts with the language line (L1).
+- Examples: a note says that the author wrote the values in the After text.
+- Vale: "Cuando" is not a gerund. New vague words: some, recent, large. The README states what Vale cannot find.
+
 ## v0.3 — 2026-12-22
 
 - The core rules have two parts: meaning (18 rules) and style (13 rules). Meaning rules come first. A style finding never blocks a task.

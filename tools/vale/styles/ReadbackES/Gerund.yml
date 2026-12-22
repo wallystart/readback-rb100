@@ -5,3 +5,6 @@ level: suggestion
 ignorecase: false
 raw:
   - (?:^|[.!?]\s+)[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:ando|iendo|yendo)\b
+exceptions:
+  - Cuando
+  - Cuándo

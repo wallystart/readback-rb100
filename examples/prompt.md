@@ -15,6 +15,8 @@ CSM, so retry without it). Make sure the results are correct and handle collisio
 
 ## After
 
+> Note: the author wrote the values in the After text. The skill does not invent values: it asks for them, or it marks them `[VALUE NEEDED]`.
+
 ```markdown
 ## Terms
 - **base key**: the columns order_bus_key, company_nbr, source_code, load_ts.

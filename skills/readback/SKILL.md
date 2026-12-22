@@ -36,6 +36,7 @@ Do not read the other files unless the user asks.
 - MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`.
 - MUST NOT ask for behavior in a case that the text does not need to cover. Example: a runbook that says "if fewer than 24 files, stop" does not need a rule for "more than 24 files", unless a step depends on it.
 - MUST NOT report a verb only because it is not in the approved list. Report a verb (W3) only if it has two meanings in the text.
+- When you remove a vague word, keep what it meant as an open question. Example: "the recent rate" becomes "the rate [VALUE NEEDED: how recent]". Do not delete the limit.
 - MUST NOT turn an open question into a new rule. Do not write "MUST <action> [VALUE NEEDED]" for a case that the original does not cover. Put each open question in a section "Open questions" at the end of the new text.
 - If the original uses a lowercase modal ("should", "must", "may"), keep its strength. Use SHOULD only if the text says that the action is optional or has exceptions. If a reader cannot tell, it is an open question: MUST or SHOULD.
 - Use the conventions of the domain. Example: in a data spec, "between 9000 and 9999" next to SQL notation includes both bounds, as SQL `BETWEEN` does. Do not mark it.
@@ -61,8 +62,8 @@ Do not read the other files unless the user asks.
 ### Mode: rewrite
 1. Run the steps of mode `review`.
 2. List each requirement of the original text: each action, condition, limit, value, and output. Give each requirement a number.
-3. Write the new text. Fix each `meaning` finding. Fix each `style` finding if the fix does not change a requirement. Put each value that the original does not give in "Open questions", or in place as `[VALUE NEEDED: <what>]` if the sentence needs it.
-4. Check the new text against the list of step 2. For each requirement, find where the new text states it.
+3. Write the new text. For the profile `prompts`, start it with the language line of L1. Fix each `meaning` finding. Fix each `style` finding if the fix does not change a requirement. Put each value that the original does not give in "Open questions", or in place as `[VALUE NEEDED: <what>]` if the sentence needs it.
+4. Check the new text against the list of step 2. For each requirement, find where the new text states it. Compare the strength words one by one: MUST, must, only, never, all, numbers, dates, and limits of time such as "recent". A requirement that lost one of these words is `weakened`.
 5. If a requirement is missing, changed, weakened, strengthened, or new, fix the new text. Repeat step 4.
 6. Return the review, the preservation check, and the new text.
 

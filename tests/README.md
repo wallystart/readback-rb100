@@ -1,0 +1,26 @@
+# Tests
+
+All tests used Claude models (Haiku, Sonnet, Opus). Each model run used a new session with no other context.
+The tests are small. They show a direction. They do not prove a general result.
+
+| Test | What it checks | Files |
+|---|---|---|
+| 1. Vague prompt against Readback prompt | Do 3 runs of a small model read the same task? | [`weak-reader/RESULTS.md`](weak-reader/RESULTS.md) |
+| 2. Same information, free style against Readback | Is the gain from the information or from the style? | [`weak-reader/RESULTS.md`](weak-reader/RESULTS.md) |
+| 3. The skill | Does a rewrite keep the content? Does a review invent problems? | [`v03/RESULTS.md`](v03/RESULTS.md) |
+| 4. External audit | A separate session tests the skill on new texts and checks each claim of the README | [`audit/RESULTS.md`](audit/RESULTS.md) |
+
+Raw outputs: this repo does not publish the outputs of tests 1 to 3. It publishes the prompts, the input texts, and the harness.
+
+## Open problems
+
+| Problem | Found in | Status |
+|---|---|---|
+| A rewrite weakened 3 of 15 requirements of a vague prompt, and the preservation check did not report it. | Test 4 | The skill now compares strength words one by one. Not tested again. |
+| On a clear text, 2 of 5 meaning findings were noise. | Test 4 | Open. |
+| A meaning finding did not name two readings, against the skill rule. | Test 4 | Open. |
+| A rewrite of a prompt left out the language line (L1). One run then wrote code comments in Spanish. | Test 4 | The skill now adds the line. Not tested again. |
+| A rewrite turned a statement of fact into an instruction. | Test 3 | The skill now keeps statements of fact. Not tested again. |
+| We calibrated the review of clear texts with the same texts that measured it. | Test 3 | Test 4 used new texts. |
+| All tests used one family of models. | All | Open. Tests with other models are welcome. |
+| The Vale styles miss irregular passives and most mixed-language sentences. | Test 4 | Documented as a limit. |

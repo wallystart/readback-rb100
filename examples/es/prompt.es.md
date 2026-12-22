@@ -13,6 +13,8 @@ y devolver el output.
 
 ## Después
 
+> Nota: el autor escribió los valores del texto Después. El skill no inventa valores: los pregunta, o los marca con `[VALUE NEEDED]`.
+
 ```markdown
 Idioma: es. Idioma de respuesta: es. Código: en.
 

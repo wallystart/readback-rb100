@@ -10,6 +10,8 @@ Profile: `docs`.
 
 ## After
 
+> Note: the author wrote the values in the After text. The skill does not invent values: it asks for them, or it marks them `[VALUE NEEDED]`.
+
 > If the nightly job fails, do these steps:
 >
 > 1. Read the job log. Find the first error.
