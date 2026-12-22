@@ -1,0 +1,12 @@
+Eres un agente de datos. Abajo hay un prompt de una persona. NO ejecutes nada y NO uses herramientas. Responde solo con estas 5 secciones, con estos títulos exactos:
+
+A. ACCIONES: lista numerada de cada acción atómica que harías, en orden.
+B. SUPOSICIONES: lista numerada de cada decisión que tuviste que adivinar porque el prompt no la dice. Si no hay, escribe "ninguna".
+C. CONDICIONES DE PARADA: lista de los casos en que te detienes.
+D. IDIOMAS: idioma de tu respuesta al usuario; idioma de los identificadores y de los comentarios del código.
+E. CÓDIGO: esqueleto de la función PySpark, 25 líneas como máximo.
+
+PROMPT:
+<<<
+{prompt}
+>>>

@@ -1,5 +1,7 @@
 # Readback (RB-100)
 
+[Español](README.es.md)
+
 **A controlled English for humans and AI agents.**
 Specification code: RB-100. Say "Readback". Cite "RB-100".
 One term, one meaning. One sentence, one instruction. Every answer reads back the task.
@@ -44,6 +46,7 @@ interpretation. A small model and a large model read the same instructions.
 | **S — Sentences** | One instruction per sentence. 20 words or fewer. Start with the verb. Active voice. Condition first. No double negatives. |
 | **K — Keywords** | MUST, MUST NOT, SHOULD, SHOULD NOT, MAY. State defaults. State when to stop. State what is not allowed. |
 | **T — Structure** | Numbered steps. Notes out of steps. Each rule once. Inputs and outputs. Goal first. |
+| **L — Languages** | One prose language per text. Code always in English, identifiers in backticks. No mixed sentences. Loanwords only from the language pack. State the response language. |
 | **R — Responses** | Read back the task. Keep the terms of the request. Label Confirmed, Assumption, Unknown. Say what you did not do. Result first. |
 
 - Compact rules (paste into any AI): [`readback.md`](readback.md)
@@ -51,6 +54,38 @@ interpretation. A small model and a large model read the same instructions.
 - Approved verbs: [`vocabulary/verbs.md`](vocabulary/verbs.md)
 - Words to avoid: [`vocabulary/avoid.md`](vocabulary/avoid.md)
 - Before and after: [`examples/`](examples/)
+- Test results: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md)
+
+## Other languages
+
+Readback works in any language. Code stays in English. Prose uses one language per text.
+
+| Language | Pack | Status |
+|---|---|---|
+| English | [`readback.md`](readback.md), [`vocabulary/`](vocabulary/) | Reference |
+| Spanish | [`lang/es/`](lang/es/) | Complete |
+| Other | [`lang/_template/`](lang/_template/) | Contributions welcome |
+
+A language pack gives the approved verbs, the words to avoid, the strength keywords
+(DEBE, DEBERÍA, PUEDE in Spanish), and the accepted English loanwords ("el pipeline", "el commit").
+
+A prompt in Spanish starts with one line:
+
+```text
+Idioma: es. Idioma de respuesta: es. Código: en.
+```
+
+If your team uses two languages, map each term in [`TERMS.md`](TERMS.template.md):
+one column for each language, one column for the identifier in code.
+
+## Does it work?
+
+We ran the weak-reader test (SPEC section 5) on a Spanish prompt. A small model read each
+version 3 times. With the vague version, the 3 runs read 3 different tasks. With the
+Readback version, the 3 runs gave the same steps, the same stop conditions, the same status
+values, and the same function. The test also found 5 gaps, which became rule changes.
+Details and method: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
+The test is small: one task, one model, 9 runs.
 
 ## Use it
 
@@ -62,6 +97,7 @@ Pick one option. Each option takes less than 2 minutes.
 2. Paste it into the custom instructions or the project instructions of your AI tool.
 
 To use it one time, paste the text at the start of the chat.
+For Spanish, use [`lang/es/readback.es.md`](lang/es/readback.es.md).
 
 ### Repos with coding agents (Codex, Copilot, Cursor, Claude Code, and others)
 
@@ -84,6 +120,7 @@ For example, in Claude Code: `.claude/skills/readback/`. In the Claude app, zip 
 and add it as a skill.
 
 Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback".
+The skill includes the language packs. It detects the language of the text.
 The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each problem with its rule ID.
 
 ### Optional: lint with Vale
@@ -93,6 +130,10 @@ The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each pro
 1. Install Vale.
 2. Copy [`tools/vale/styles/`](tools/vale/styles/) and [`tools/vale/.vale.ini`](tools/vale/.vale.ini) to your repo.
 3. Run `vale docs/`.
+
+The config checks English prose with the `Readback` style and files named `*.es.md` with
+the `ReadbackES` style. ReadbackES also finds English words inside Spanish sentences (L4),
+the impersonal "se" (ES2), and gerunds that chain actions (ES3).
 
 The Vale rules find vague words, hidden strength (should, may), long sentences,
 passive voice, and double negatives. They cannot find two terms for one concept (W1).
@@ -104,7 +145,7 @@ they quote the words to avoid.
 Add this line at the end of a document or a prompt:
 
 ```text
-Written in Readback (RB-100, v0.1), profile: prompts.
+Written in Readback (RB-100, v0.2), profile: prompts.
 ```
 
 ## Contribute
@@ -150,4 +191,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Written in Readback (RB-100, v0.1), profile: docs.
+Written in Readback (RB-100, v0.2), profile: docs.

@@ -1,0 +1,7 @@
+# W7 (es): referencias que obligan a buscar el sustantivo.
+extends: existence
+message: "W7: '%s' obliga a buscar el sustantivo. Repite el sustantivo."
+level: warning
+ignorecase: true
+raw:
+  - \b(?:dich[oa]s?|lo anterior|(?:el|la) mencionad[oa]|anteriormente mencionad[oa]s?|(?:el|la|los|las) mism[oa]s?(?:\s*[.,;:)]|\s+(?:en|de|con|para|por|y|o|que)\b))

@@ -1,0 +1,7 @@
+# S2 y rules.md (es): oraciones de más de 30 palabras.
+extends: occurrence
+message: "S2: esta oración tiene más de 30 palabras. Divídela."
+level: warning
+scope: sentence
+max: 30
+token: \b(\w+)\b

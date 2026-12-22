@@ -1,0 +1,7 @@
+# ES3: un gerundio al inicio de la oración suele encadenar acciones.
+extends: existence
+message: "ES3: '%s' encadena acciones con un gerundio. Escribe cada acción en una oración."
+level: suggestion
+ignorecase: false
+raw:
+  - (?:^|[.!?]\s+)[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:ando|iendo|yendo)\b

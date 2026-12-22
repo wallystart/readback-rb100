@@ -1,0 +1,44 @@
+# W4 (es): palabras vagas. Ver lang/es/avoid.md.
+extends: existence
+message: "W4: '%s' es vago. Ver lang/es/avoid.md para el reemplazo."
+level: warning
+ignorecase: true
+tokens:
+  - según corresponda
+  - cuando sea necesario
+  - de ser necesario
+  - si fuera necesario
+  - en caso de ser necesario
+  - en lo posible
+  - en la medida de lo posible
+  - adecuado
+  - adecuada
+  - adecuadamente
+  - apropiado
+  - apropiada
+  - pertinente
+  - oportuno
+  - correctamente
+  - debidamente
+  - asegurarse de
+  - asegúrate de
+  - asegurate de
+  - garantizar
+  - gestionar
+  - manejar
+  - robusto
+  - integral
+  - algunos
+  - algunas
+  - varios
+  - varias
+  - diversos
+  - unos pocos
+  - entre otros
+  - y demás
+  - simplemente
+  - obviamente
+  - idealmente
+  - preferentemente
+  - se recomienda
+  - tener cuidado

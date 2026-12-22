@@ -1,0 +1,26 @@
+
+Idioma: es. Idioma de respuesta: es. Código: en.
+
+## Términos
+| Concepto | es | Código |
+|---|---|---|
+| La tabla de pedidos que lee el pipeline | tabla de origen | `orders` |
+| La tabla de clientes que el pipeline usa para completar datos | tabla de referencia | `customers` |
+| Las columnas que identifican un pedido | clave de negocio | `order_id`, `source_code` |
+
+## Reglas
+- NO DEBE escribir en ninguna tabla en los pasos 1 a 4. Las consultas de esos pasos son de solo lectura.
+- Si la tabla de origen tiene 0 filas, detén la tarea. Informa "tabla de origen vacía".
+
+## Pasos
+1. Cuenta las filas de la tabla de origen que tienen la clave de negocio repetida.
+2. Si el conteo es mayor que 0, lista esas filas. Detén la tarea.
+3. Haz un join de la tabla de origen con la tabla de referencia por `customer_id`.
+4. Cuenta las filas de la tabla de origen sin `customer_id` en la tabla de referencia.
+5. Si el conteo del paso 4 es 0, despliega el job `orders_load` en el entorno `staging`.
+6. Si el conteo del paso 4 es mayor que 0, lista esas filas. Detén la tarea.
+
+## Salida
+Devuelve una función PySpark llamada `check_orders` y una tabla con estas columnas:
+`check`, `row_count`, `status`. Escribe el código y los comentarios del código en inglés.
+

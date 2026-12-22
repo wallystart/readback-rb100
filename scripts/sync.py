@@ -1,6 +1,6 @@
-"""Copy readback.md (the single source of the core rules) into the adapters.
+"""Copy readback.md and the language packs (the single sources) into the adapters.
 
-Run after each change to readback.md:  python scripts/sync.py
+Run after each change to readback.md or to lang/:  python scripts/sync.py
 """
 from pathlib import Path
 
@@ -14,6 +14,15 @@ TARGETS = {
         '---\napplyTo: "**"\n---\n\n' + NOTE + CORE
     ),
 }
+
+# Copy each language pack into the skill, so the skill folder is complete.
+for pack in sorted((ROOT / "lang").iterdir()):
+    if not pack.is_dir() or pack.name.startswith("_"):
+        continue
+    for f in sorted(pack.glob("*.md")):
+        TARGETS[f"skills/readback/lang/{pack.name}/{f.name}"] = NOTE.replace(
+            "/readback.md", f"/lang/{pack.name}/{f.name}"
+        ) + f.read_text(encoding="utf-8")
 
 for rel, text in TARGETS.items():
     path = ROOT / rel

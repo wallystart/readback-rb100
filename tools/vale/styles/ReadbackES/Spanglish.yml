@@ -1,0 +1,28 @@
+# L4: palabras en inglés frecuentes en prosa en español, fuera de backticks y fuera de la lista de préstamos.
+extends: existence
+message: "L4: '%s' es inglés. Usa la traducción de lang/es/loanwords.md, o pon el identificador entre backticks."
+level: warning
+ignorecase: true
+tokens:
+  - as needed
+  - lookup
+  - records
+  - record
+  - output
+  - input
+  - source
+  - target
+  - branch
+  - query
+  - queries
+  - deployar
+  - deployment
+  - runear
+  - checkear
+  - chequear
+  - updatear
+  - setear
+  - loguear
+  - mergear
+  - pushear
+  - testear

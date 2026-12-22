@@ -1,0 +1,11 @@
+# S5 (es): palabras de frecuencia ocultan una condición.
+extends: existence
+message: "S5: '%s' oculta una condición. Escribe 'Si <condición>, <acción>.'"
+level: suggestion
+ignorecase: true
+tokens:
+  - a veces
+  - normalmente
+  - generalmente
+  - habitualmente
+  - por lo general

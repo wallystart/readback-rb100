@@ -1,0 +1,37 @@
+
+Idioma: es. Idioma de respuesta: es. Código: en.
+
+## Términos
+| Concepto | es | Código |
+|---|---|---|
+| La tabla de pedidos que lee el pipeline | tabla de origen | `orders` |
+| La tabla de clientes que el pipeline usa para completar datos | tabla de referencia | `customers` |
+| Las columnas que identifican un pedido | clave de negocio | `order_id`, `source_code` |
+
+## Reglas
+- NO DEBE escribir en ninguna tabla. Todas las consultas son de solo lectura.
+- Una fila con `customer_id` nulo cuenta como fila sin cliente en el paso 6.
+
+## Pasos
+1. Cuenta las filas de la tabla de origen.
+2. Si el conteo es 0, detén la tarea. Informa "La tabla de origen está vacía."
+3. Cuenta las claves de negocio que aparecen en 2 o más filas de la tabla de origen.
+4. Si el conteo es mayor que 0, lista las filas de esas claves. Detén la tarea.
+5. Haz un join de la tabla de origen con la tabla de referencia por `customer_id`.
+6. Cuenta las filas de la tabla de origen sin `customer_id` en la tabla de referencia.
+7. Si el conteo es mayor que 0, lista esas filas. Detén la tarea.
+8. Despliega el job `orders_load` con `databricks bundle deploy -t staging`.
+
+## Salida
+Devuelve una función PySpark llamada `check_orders`. La función NO DEBE desplegar: el paso 8 queda fuera de la función.
+La función devuelve una tabla con una fila por verificación ejecutada y estas columnas:
+
+| Columna | Valores |
+|---|---|
+| `check` | `source_not_empty`, `unique_business_key`, `customer_found` |
+| `row_count` | El conteo del paso: filas o claves |
+| `status` | `PASS` o `FAIL` |
+
+Ejemplo: `unique_business_key`, 3, `FAIL`.
+Escribe el código, los comentarios del código y los valores de `check` y `status` en inglés.
+

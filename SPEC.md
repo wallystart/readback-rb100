@@ -3,7 +3,7 @@
 Readback is a controlled English for text that humans and AI models both read:
 documentation, prompts, agent instructions, and AI responses.
 
-Specification code: RB-100. Status: draft. Version: 0.1.
+Specification code: RB-100. Status: draft. Version: 0.2.
 
 ## 1. Purpose
 
@@ -85,6 +85,11 @@ use an abbreviation that has two meanings in your domain.
 > Wrong: Use a sample of recent rows.
 > Right: Use 1,000 rows from the last 7 days.
 
+Name the unit of each count: rows, groups, keys, files.
+
+> Wrong: Count the rows with a repeated key.
+> Right: Count the keys that appear in 2 or more rows.
+
 **W7. Name the noun.** Do not start a sentence with "it", "this", or "that"
 when the reader can connect it to two or more nouns. Repeat the noun.
 
@@ -147,7 +152,16 @@ step that they apply to.
 Refer to the rule by its heading or ID. Two copies of a rule drift apart.
 
 **T4. Define inputs and outputs.** For a task, state the inputs, the output
-format, and an example of the output. (Profile: `prompts`.)
+format, and an example of the output. If an output field has a fixed set of
+values, list all the values. (Profile: `prompts`.)
+
+**T6. Put checks in the steps.** If a check can stop the task or change the
+next step, write it as a numbered step, at the place where it happens. Do not
+put it only in a list of rules. A reader cannot know when to run a check that
+has no place in the steps.
+
+> Wrong: Rules: If the source table is empty, stop. Steps: 1. Count the keys...
+> Right: Steps: 1. Count the rows of the source table. 2. If the count is 0, stop.
 
 **T5. Put the most important information first.** Start with the goal. Then
 the rules. Then the steps. Then the details.
@@ -176,6 +190,57 @@ a separate sentence. Give the reason.
 **R5. Give the result first.** Start with the answer or the result. Then give
 the details.
 
+### L — Languages
+
+Readback works in any natural language. The rules in groups W, S, K, T, and R
+apply to all languages. A language pack gives the vocabulary for one language:
+approved verbs, words to avoid, strength keywords, and accepted loanwords.
+See section 8.
+
+Code is always in English. Prose is in one language. These rules keep the two
+layers separate.
+
+**L1. Use one prose language per text.** A prompt SHOULD state its language in
+the first lines: `Language: es`.
+
+**L2. Write code in English.** Identifiers, table and column names, file names,
+commands, configuration keys, and code comments are in English, in every
+language of prose. Commit messages SHOULD be in English.
+Values that code compares, for example status codes, are code: English.
+Messages that a person reads are prose: they use the response language (L6).
+
+**L3. Put identifiers in backticks.** Do not translate an identifier. Do not
+change its form. In a text in Spanish, write "la tabla `orders`", not
+"la tabla órdenes" and not "la tabla orders".
+
+> Wrong (es): Carga los datos en la tabla órdenes.
+> Right (es): Carga los datos en la tabla `orders`.
+
+**L4. Do not mix languages in a sentence.** Use words of the prose language.
+The exceptions are identifiers in backticks (L3) and the loanwords in the
+language pack (L5). Mixed-language prompts get worse results, and the effect is
+larger for small models. Reference: [CodeMixBench](https://arxiv.org/abs/2505.05063).
+
+> Wrong (es): Hacé el merge del dataset con el lookup as needed y validá los records.
+> Right (es): Combina la tabla de origen con la tabla de referencia. Valida cada fila.
+
+**L5. Use loanwords only from the language pack.** A loanword is an English
+technical word that the prose language uses without translation, for example
+"pipeline". Write each loanword in the form that the pack gives. Do not use a
+loanword and a translation for the same concept (W1).
+
+**L6. State the response language.** A model responds in the language of the
+request, unless the prompt sets another language. A prompt for an agent SHOULD
+set it: `Response language: es. Code: en.` Models often choose the wrong
+response language when a prompt mixes languages.
+
+**L7. Use the strength keywords of the language pack.** In a text in Spanish,
+write DEBE, not MUST. Use the keywords of one language in one text.
+
+**L8. Map terms across languages in TERMS.md.** If a team uses two or more
+languages, TERMS.md has one column for each language and one column for the
+identifier in code. The same row is the same concept in every language.
+
 ## 5. Tests
 
 Use these tests to check a text.
@@ -189,11 +254,11 @@ Use these tests to check a text.
 
 ## 6. Conformance
 
-A text conforms to RB-100 v0.1 if it follows all rules for its profile.
+A text conforms to RB-100 v0.2 if it follows all rules for its profile.
 A text MAY state conformance with this line:
 
 ```
-Written in Readback (RB-100, v0.1), profile: prompts.
+Written in Readback (RB-100, v0.2), profile: prompts.
 ```
 
 ## 7. Relation to other standards
@@ -208,3 +273,19 @@ ASD-STE100 dictionary or its writing rules. Readback is not a version or an
 implementation of ASD-STE100. Readback is not affiliated with, endorsed by, or
 approved by ASD, STEMG, or ISO. "ASD-STE100" and "Simplified Technical English"
 belong to ASD.
+
+## 8. Language packs
+
+The English text of this specification is the reference. A language pack is a
+folder in `lang/<code>/`, for example `lang/es/`. A pack contains:
+
+| File | Content |
+|---|---|
+| `readback.<code>.md` | The core rules in the language of the pack. |
+| `verbs.md` | Approved verbs, with the English verb for each one. |
+| `avoid.md` | Words to avoid, with a replacement for each one. |
+| `loanwords.md` | Accepted English loanwords, with the form and the gender if the language has gender. |
+| `rules.md` | Rules that apply only to this language. Each rule has an ID with the language code, for example `ES1`. |
+
+If the text of a pack and the English text are different, the English text applies.
+To start a new pack, copy `lang/_template/`.

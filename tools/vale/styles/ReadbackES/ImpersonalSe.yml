@@ -1,0 +1,7 @@
+# ES2: "se" impersonal o pasiva refleja con verbos de acción técnicos.
+extends: existence
+message: "ES2: '%s' no dice quién hace la acción. Nombra el sujeto o usa el imperativo."
+level: suggestion
+ignorecase: true
+raw:
+  - \bse\s+(debe|deben|carga|cargan|valida|validan|ejecuta|ejecutan|elimina|eliminan|crea|crean|actualiza|actualizan|procesa|procesan|genera|generan|realiza|realizan|verifica|verifican|lee|leen|escribe|escriben)\b

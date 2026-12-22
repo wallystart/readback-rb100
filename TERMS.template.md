@@ -23,3 +23,17 @@ Format: **term** — one-sentence meaning. Not: words that readers MUST NOT use 
 ## Project
 
 Add your project terms here. Delete the examples that you do not use.
+
+## Teams with two or more languages (rule L8)
+
+If your team writes prose in two or more languages, use a table instead of the lists.
+Add one column for each language. The `Code` column is the identifier in code, always in English.
+The same row is the same concept in every language.
+
+| Concept | en | es | Code |
+|---|---|---|---|
+| The table that a pipeline reads | source table | tabla de origen | `src_*` |
+| The table that a pipeline writes | target table | tabla destino | `tgt_*` |
+| The columns that identify one business object | business key | clave de negocio | `bus_key` |
+| One run that writes data into a target table | load | carga | `load_id` |
+| Words that readers MUST NOT use for "source table" | input, origin | entrada, fuente, input | — |

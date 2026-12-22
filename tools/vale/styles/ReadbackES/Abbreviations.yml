@@ -1,0 +1,10 @@
+# W4 (es): abreviaturas y símbolos poco claros.
+extends: existence
+message: "W4: '%s' no es claro. Escribe 'por ejemplo', la lista completa o 'A, B o los dos'."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - \betc\.
+  - \bp\. ?ej\.
+  - \by/o\b
