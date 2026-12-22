@@ -14,6 +14,12 @@ After:   Check each source value against the reference mappings.
 
 In aviation, a pilot reads back each instruction from air traffic control. A wrong
 word can cause an accident. For this reason, aviation uses a controlled language.
+For maintenance documentation, the aerospace industry uses
+[ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) (STE).
+STE limits the words and the grammar, so that each reader gets one meaning.
+
+STE is written for aerospace maintenance. It has no rules for prompts, agent
+instructions, or AI responses. Readback applies the same idea to AI work.
 
 AI work has the same problem. You write an instruction. A model interprets it.
 If a word has two meanings, the model chooses one. A strong model chooses well
@@ -112,11 +118,31 @@ Readback is a draft. To propose a change to a rule, open an issue with:
 To change the core rules, edit `readback.md`. Then run `python scripts/sync.py`.
 The script copies the rules to the skill and the Copilot adapter.
 
-## Credits
+## Credits and relation to other standards
 
-Readback takes principles from ASD-STE100 Simplified Technical English and from
-ISO 24495-1 (plain language). The strength keywords adapt RFC 2119. Readback is
-not affiliated with ASD or ISO. Readback does not copy text from ASD-STE100.
+Readback takes general principles from these sources:
+
+| Source | What Readback takes |
+|---|---|
+| [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) | The idea of a controlled language: approved words, one meaning per word, short sentences. |
+| [ISO 24495-1, Plain language](https://www.iso.org/standard/78907.html) | The goal: the reader finds, understands, and uses the information. |
+| [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) | The strength keywords MUST, SHOULD, and MAY. |
+
+### What Readback does not do
+
+- Readback does not copy text from ASD-STE100. The rules, the vocabulary, and
+  the examples in this repo are original work.
+- Readback does not include or redistribute the ASD-STE100 dictionary or its writing rules.
+  To use STE, get the specification from the official site.
+- Readback is not a version, an extension, or an implementation of ASD-STE100.
+  A text that conforms to Readback does not conform to ASD-STE100.
+- Readback is not affiliated with, endorsed by, or approved by ASD, the STE
+  Maintenance Group (STEMG), or ISO.
+- "ASD-STE100" and "Simplified Technical English" belong to ASD. This repo uses
+  these names only to identify the source of the idea.
+
+If you own rights in one of these sources and see a problem, open an issue.
+We will fix it.
 
 ## License
 

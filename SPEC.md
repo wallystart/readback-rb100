@@ -198,7 +198,13 @@ Written in Readback (RB-100, v0.1), profile: prompts.
 
 ## 7. Relation to other standards
 
-Readback takes principles from ASD-STE100 Simplified Technical
-English and by ISO 24495-1 (plain language). Readback is not affiliated with
-ASD, ISO, or their working groups. Readback does not copy text from ASD-STE100.
-The strength keywords adapt RFC 2119.
+Readback takes general principles from
+[ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) and from
+[ISO 24495-1](https://www.iso.org/standard/78907.html) (plain language).
+The strength keywords adapt [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+Readback does not copy text from ASD-STE100. Readback does not include the
+ASD-STE100 dictionary or its writing rules. Readback is not a version or an
+implementation of ASD-STE100. Readback is not affiliated with, endorsed by, or
+approved by ASD, STEMG, or ISO. "ASD-STE100" and "Simplified Technical English"
+belong to ASD.
