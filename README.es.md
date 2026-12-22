@@ -19,8 +19,8 @@ puede causar un accidente. Por eso la aviación usa un lenguaje controlado.
 En IA pasa lo mismo. Escribes una instrucción y un modelo la interpreta. Si una palabra tiene
 dos significados, el modelo elige uno. El error aparece recién cuando la salida está mal.
 
-Readback pasa el trabajo de interpretar del modelo al texto. Un texto en Readback tiene una sola
-interpretación: un modelo chico y un modelo grande leen las mismas instrucciones.
+Readback pasa el trabajo de interpretar del modelo al texto. El objetivo: que cada oración tenga una sola lectura,
+y que cada hueco del texto sea una pregunta explícita, no una suposición en silencio.
 
 ## Español, inglés y código
 
@@ -55,20 +55,26 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 
 ## ¿Funciona?
 
-Hicimos dos pruebas chicas con un modelo chico, 3 lecturas por versión.
+Hicimos tres pruebas chicas, cada lectura en una sesión nueva. Detalles: [`tests/`](tests/).
 
-- **Prompt vago contra prompt Readback.** Con el prompt vago, las 3 lecturas entendieron 3 tareas distintas.
-  Con Readback, las 3 lecturas dieron los mismos pasos, las mismas condiciones de parada y la misma función.
-- **Misma información, estilo libre contra Readback.** La mayor parte de la mejora viene de la información:
-  las reglas obligan al autor a escribir lo que el modelo, si no, adivina. El estilo igual cambió el resultado
-  en el flujo de control: con las paradas en medio de un párrafo, 0 de 3 lecturas las pusieron en el código.
-  Con pasos numerados, 3 de 3.
+- **Prompt vago contra prompt Readback.** Con el vago, 3 lecturas entendieron 3 tareas distintas. Con Readback, las 3 coincidieron.
+- **Misma información, estilo libre contra Readback.** La mayor parte de la mejora viene de la información que las reglas
+  obligan a escribir. El estilo igual cambió el flujo de control: las paradas en medio de un párrafo llegaron al código en
+  0 de 3 lecturas; en pasos numerados, en 3 de 3.
+- **El skill (v0.3).** Un revisor independiente comparó cada reescritura con su original: no se perdió ningún requisito
+  y no se inventó ningún valor. En textos que ya estaban bien escritos, la revisión encontró de 2 a 5 huecos reales.
 
-Detalles: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
+## Qué no hace
+
+- No verifica si el contenido es correcto, solo si el texto se lee de una sola manera. Una spec de datos sigue necesitando
+  una revisión de alguien que conozca los datos.
+- En un texto que ya es claro, encuentra menos. Es lo esperable.
+- Puede hacer preguntas que al autor le parecen obvias. El skill descarta un hallazgo si no puede nombrar dos lecturas
+  distintas, pero algunas quedan.
 
 La especificación completa está en inglés: [`SPEC.md`](SPEC.md). Si este texto y el texto en inglés
 son distintos, vale el inglés.
 
 ---
 
-Escrito en Readback (RB-100, v0.2), perfil: docs.
+Escrito en Readback (RB-100, v0.3), perfil: docs.

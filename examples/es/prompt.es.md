@@ -56,13 +56,13 @@ Escribe el código, los comentarios del código y los valores de `check` y `stat
 
 | Regla | Cambio |
 |---|---|
-| L1, L6 | El prompt indica el idioma de la prosa, el idioma de la respuesta y el idioma del código. |
+| L1 | El prompt indica el idioma de la prosa, el idioma de la respuesta y el idioma del código. |
 | L3 | `orders`, `customers` y `customer_id` están entre backticks. No se traducen. |
 | L4 | "lookup", "as needed", "records", "output", "chequear" y "deployar" eran palabras en inglés dentro de oraciones en español. Ahora: "tabla de referencia", "filas", "salida", "cuenta", "desplegar". |
-| L5 | "merge", "join", "pipeline" y "job" son préstamos de la lista. |
+| L4 | "merge", "join", "pipeline" y "job" son préstamos de la lista. |
 | W1 | "merge" tenía dos significados posibles: escribir en una tabla destino o combinar dos tablas en una consulta. El autor eligió combinar, con "haz un join". Si el autor quería escribir, el paso dice "haz el merge". El skill pregunta al autor en este caso: no elige. |
 | W6 | "deployar" no decía qué, dónde ni cómo. Ahora: el job `orders_load`, en el entorno `staging`, con un comando exacto, solo si los pasos anteriores no detienen la tarea. |
-| W1, L8 | "dataset de orders" y "tabla" eran dos nombres para un concepto. Ahora: "tabla de origen", definida en Términos con su identificador. |
+| W1, W2 | "dataset de orders" y "tabla" eran dos nombres para un concepto. Ahora: "tabla de origen", definida en Términos con su identificador. |
 | W4 | El texto nuevo no tiene "según corresponda", "algunos", "etc." ni "correctamente". |
 | W7 | "Dicho proceso" obligaba a buscar el sustantivo. |
 | ES1 | "Hacé" (vos) y "deberías" (tú) mezclaban dos formas. Ahora todo el texto usa tú. |

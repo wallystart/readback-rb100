@@ -24,8 +24,4 @@ El lector no sabe quién hace la acción.
 > Mal: Leyendo la tabla de origen y comparándola con la tabla destino, informa las diferencias.
 > Bien: Lee la tabla de origen. Compara la tabla de origen con la tabla destino. Informa las diferencias.
 
-**ES4. No uses verbos modales en minúscula en una instrucción.** "Debería", "podría" y "habría que"
-ocultan la fuerza de la instrucción. Usa DEBE, DEBERÍA o PUEDE (regla K1).
-
-> Mal: Deberías validar la clave antes de cargar.
-> Bien: DEBE validar la clave antes de la carga.
+**ES4.** Desde la v0.3, esta regla es parte de K1 (palabras clave).

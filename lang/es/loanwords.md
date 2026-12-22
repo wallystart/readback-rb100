@@ -1,7 +1,7 @@
 # Préstamos aceptados (es)
 
 Un préstamo es una palabra técnica en inglés que el español usa sin traducir.
-Usa solo los préstamos de esta lista (regla L5). Escríbelos en minúscula y sin cursiva.
+Usa solo los préstamos de esta lista (regla L4). Escríbelos en minúscula y sin cursiva.
 Usa el género de la lista. El plural agrega "s": "los pipelines", "los commits".
 
 Si una palabra en inglés no está en la lista, usa la traducción de la columna "No es préstamo".

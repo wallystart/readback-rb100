@@ -3,7 +3,7 @@
 Readback is a controlled English for text that humans and AI models both read:
 documentation, prompts, agent instructions, and AI responses.
 
-Specification code: RB-100. Status: draft. Version: 0.2.
+Specification code: RB-100. Status: draft. Version: 0.3.
 
 ## 1. Purpose
 
@@ -62,7 +62,8 @@ term to avoid repetition. Repeat the term.
 
 **W2. Define project terms first.** Put project terms in a `Terms` section at
 the start of the text, or in a shared `TERMS.md` file. Use the template in
-[`TERMS.template.md`](TERMS.template.md).
+[`TERMS.template.md`](TERMS.template.md). If a team uses two or more languages,
+TERMS.md has one column for each language and one column for the identifier in code.
 
 **W3. Use approved verbs for actions.** Use the verbs in
 [`vocabulary/verbs.md`](vocabulary/verbs.md). Each verb has one meaning. If you
@@ -79,7 +80,7 @@ use an abbreviation that has two meanings in your domain.
 > Wrong: Use the CSM filter.
 > Right: Filter by Company Staging Model (CSM).
 
-**W6. Give exact values.** Use numbers, names, and units. Do not use "some",
+**W6. Give exact values.** Use numbers, names, units, and inclusive or exclusive bounds. Do not use "some",
 "several", "large", "recent", or "soon".
 
 > Wrong: Use a sample of recent rows.
@@ -96,15 +97,13 @@ when the reader can connect it to two or more nouns. Repeat the noun.
 ### S — Sentences
 
 **S1. One instruction per sentence.** Each instruction sentence has one action
-verb. Put two actions in two sentences, or in two numbered steps.
+verb. Start the instruction with the verb: "Check the key." Put two actions in two sentences, or in two numbered steps.
 
 **S2. Keep sentences short.** Instruction sentences: 20 words or fewer.
 Descriptive sentences: 25 words or fewer. Lists and tables do not count.
 
-**S3. Use the imperative for instructions.** Start with the verb.
+**S3.** Merged into S1 in v0.3.
 
-> Wrong: The agent is expected to validate the key.
-> Right: Check the key.
 
 **S4. Use the active voice.** Name who does the action. Use the passive voice
 only when the actor is unknown or unimportant.
@@ -126,7 +125,8 @@ unless Z." Give each condition its own sentence.
 ### K — Keywords and limits
 
 **K1. Use a strength keyword for each rule.** Each rule in a prompt or policy
-contains one keyword from section 3. (Profile: `prompts`, `docs` for policies.)
+contains one keyword from section 3. In a text in another language, use the
+keywords of its language pack, for example DEBE in Spanish. (Profile: `prompts`, `docs` for policies.)
 
 **K2. State the default.** For each input or option, state the value that
 applies when the reader gets no value.
@@ -203,14 +203,17 @@ See section 8.
 Code is always in English. Prose is in one language. These rules keep the two
 layers separate.
 
-**L1. Use one prose language per text.** A prompt SHOULD state its language in
-the first lines: `Language: es`.
+**L1. Use one prose language per text.** A prompt SHOULD state its prose
+language and its response language in the first lines:
+`Language: es. Response language: es. Code: en.` A model responds in the
+language of the request, unless the prompt sets another language. Models often
+choose the wrong response language when a prompt mixes languages.
 
 **L2. Write code in English.** Identifiers, table and column names, file names,
 commands, configuration keys, and code comments are in English, in every
 language of prose. Commit messages SHOULD be in English.
 Values that code compares, for example status codes, are code: English.
-Messages that a person reads are prose: they use the response language (L6).
+Messages that a person reads are prose: they use the response language (L1).
 
 **L3. Put identifiers in backticks.** Do not translate an identifier. Do not
 change its form. In a text in Spanish, write "la tabla `orders`", not
@@ -221,28 +224,48 @@ change its form. In a text in Spanish, write "la tabla `orders`", not
 
 **L4. Do not mix languages in a sentence.** Use words of the prose language.
 The exceptions are identifiers in backticks (L3) and the loanwords in the
-language pack (L5). Mixed-language prompts get worse results, and the effect is
+language pack. A loanword is an English technical word that the prose language
+uses without translation, for example "pipeline". Write each loanword in the
+form that the pack gives. Do not use a loanword and a translation for the same concept (W1). Mixed-language prompts get worse results, and the effect is
 larger for small models. Reference: [CodeMixBench](https://arxiv.org/abs/2505.05063).
 
 > Wrong (es): Hacé el merge del dataset con el lookup as needed y validá los records.
 > Right (es): Combina la tabla de origen con la tabla de referencia. Valida cada fila.
 
-**L5. Use loanwords only from the language pack.** A loanword is an English
-technical word that the prose language uses without translation, for example
-"pipeline". Write each loanword in the form that the pack gives. Do not use a
-loanword and a translation for the same concept (W1).
+**L5.** Merged into L4 in v0.3.
 
-**L6. State the response language.** A model responds in the language of the
-request, unless the prompt sets another language. A prompt for an agent SHOULD
-set it: `Response language: es. Code: en.` Models often choose the wrong
-response language when a prompt mixes languages.
 
-**L7. Use the strength keywords of the language pack.** In a text in Spanish,
-write DEBE, not MUST. Use the keywords of one language in one text.
+**L6.** Merged into L1 in v0.3: a prompt states the prose language and the response language. A model responds in the language of the request, unless the prompt sets another language.
 
-**L8. Map terms across languages in TERMS.md.** If a team uses two or more
-languages, TERMS.md has one column for each language and one column for the
-identifier in code. The same row is the same concept in every language.
+
+**L7.** Merged into K1 in v0.3.
+
+
+**L8.** Merged into W2 in v0.3.
+
+
+## 4b. Impact and layers
+
+Each rule has an impact level.
+
+| Impact | Meaning | Rules |
+|---|---|---|
+| Meaning | A violation can change what the reader does: two competent readers could do different things. | W1, W2, W4, W6, S5, K1, K2, K3, K4, T3, T4, T6, L1, L2, L3, R1, R3, R4 |
+| Style | A violation makes the text slower to read. It does not change what the reader does. | W3, W5, W7, S1, S2, S4, S6, T1, T2, T5, L4, R2, R5, and the rules of each language pack |
+
+A style violation is never a reason to stop a task, ask a question, or block a review.
+
+Readback has three layers. A model reads a layer only when it needs it.
+
+| Layer | Files | When a model reads it |
+|---|---|---|
+| Core | `readback.md`, or `lang/<code>/readback.<code>.md` | Always. Keep it to one page. |
+| Vocabulary | `vocabulary/`, `lang/<code>/verbs.md`, `avoid.md`, `loanwords.md` | When it writes or rewrites a text. |
+| Reference | `SPEC.md`, `examples/`, `tests/` | When a person or a model changes the standard. |
+
+A model follows fewer instructions as the number of instructions grows, and it follows early
+instructions more often than late ones. For this reason, the core lists the meaning rules first,
+and the vocabularies stay out of the core. Reference: [IFScale](https://arxiv.org/abs/2507.11538).
 
 ## 5. Tests
 
@@ -260,11 +283,11 @@ Use these tests to check a text.
 
 ## 6. Conformance
 
-A text conforms to RB-100 v0.2 if it follows all rules for its profile.
+A text conforms to RB-100 v0.3 if it follows all rules for its profile.
 A text MAY state conformance with this line:
 
 ```
-Written in Readback (RB-100, v0.2), profile: prompts.
+Written in Readback (RB-100, v0.3), profile: prompts.
 ```
 
 ## 7. Relation to other standards

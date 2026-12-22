@@ -1,6 +1,6 @@
-# K1 y ES4: verbos modales en minúscula ocultan la fuerza.
+# K1: verbos modales en minúscula ocultan la fuerza.
 extends: existence
-message: "ES4: '%s' oculta la fuerza. Usa DEBE, NO DEBE, DEBERÍA, NO DEBERÍA o PUEDE."
+message: "K1: '%s' oculta la fuerza. Usa DEBE, NO DEBE, DEBERÍA, NO DEBERÍA o PUEDE."
 level: warning
 ignorecase: false
 tokens:

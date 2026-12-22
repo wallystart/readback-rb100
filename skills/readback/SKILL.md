@@ -1,73 +1,93 @@
 ---
 name: readback
-description: Write, review, or rewrite docs, prompts, agent instructions, and AI responses in Readback (RB-100), a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
+description: Write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback (RB-100), a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
 ---
 
 # Readback
 
 Readback is a controlled language. One term has one meaning. One sentence has one instruction.
-The rules are in [readback.md](readback.md). Read that file before you start.
-If the text is in Spanish, also read [lang/es/readback.es.md](lang/es/readback.es.md),
-[lang/es/loanwords.md](lang/es/loanwords.md), and [lang/es/avoid.md](lang/es/avoid.md).
+
+## Files to read
+
+| When | Read |
+|---|---|
+| Always, before you start | [readback.md](readback.md) |
+| The text is in Spanish | [lang/es/readback.es.md](lang/es/readback.es.md) |
+| You rewrite or write Spanish text | Also [lang/es/loanwords.md](lang/es/loanwords.md) and [lang/es/avoid.md](lang/es/avoid.md) |
+| You need a verb or a replacement for a vague word | English: [vocabulary/verbs.md](vocabulary/verbs.md), [vocabulary/avoid.md](vocabulary/avoid.md). Other languages: `lang/<code>/verbs.md`, `lang/<code>/avoid.md` |
+
+Do not read the other files unless the user asks.
 
 ## Inputs
 
 - The text to write, review, or rewrite.
-- The mode: `write`, `review`, or `rewrite`. Default: `rewrite`.
+- The mode: `write`, `review`, or `rewrite`. Default: `review`.
 - The profile: `docs`, `prompts`, or `responses`. Default: detect it from the text.
 - The project terms: `TERMS.md`, if the project has one. Default: none.
-- The prose language. Default: the language of the text. If the text mixes languages, use the language of most sentences.
+- The prose language. Default: the language of most sentences of the text.
 
 ## Rules for this skill
 
-- MUST keep the meaning of the original text. Do not add requirements.
-- MUST NOT change code, commands, identifiers, file paths, or quoted text.
-- MUST NOT invent values to satisfy W6. If a value is missing, mark it `[VALUE NEEDED: <what>]`.
+- MUST NOT change the meaning of the text. MUST NOT add, remove, or weaken a requirement.
+- MUST NOT change code, commands, identifiers, file paths, numbers, or quoted text.
+- MUST NOT invent a value. If a value that changes what the reader does is missing, write `[VALUE NEEDED: <what>]`. Do not mark missing values that only affect style, for example the full name of an abbreviation that the reader does not need.
 - If a term has two possible meanings, ask the user. Do not choose.
-- If the text has no `Terms` section and uses 3 or more project terms, propose one.
-- MUST keep code, identifiers, and code comments in English (L2).
-- MUST NOT translate an identifier. Put it in backticks (L3).
-- If you rewrite a text in a language without a pack in `lang/`, apply the rules W, S, K, T, L, and R. Report that no pack exists.
-- Write the review table in the language of the text.
+- MUST give each finding an impact: `meaning` or `style`. A rule in Part 2 of `readback.md` always gives a `style` finding. A rule in Part 1 gives a `meaning` finding only if the finding passes the two-readers test.
+- MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`.
+- MUST NOT ask for behavior in a case that the text does not need to cover. Example: a runbook that says "if fewer than 24 files, stop" does not need a rule for "more than 24 files", unless a step depends on it.
+- MUST NOT report a verb only because it is not in the approved list. Report a verb (W3) only if it has two meanings in the text.
+- MUST NOT turn an open question into a new rule. Do not write "MUST <action> [VALUE NEEDED]" for a case that the original does not cover. Put each open question in a section "Open questions" at the end of the new text.
+- If the original uses a lowercase modal ("should", "must", "may"), keep its strength. Use SHOULD only if the text says that the action is optional or has exceptions. If a reader cannot tell, it is an open question: MUST or SHOULD.
+- Use the conventions of the domain. Example: in a data spec, "between 9000 and 9999" next to SQL notation includes both bounds, as SQL `BETWEEN` does. Do not mark it.
+- Do not mark the name of an object that the text calls existing ("the quarantine table"), unless the text has two such objects. A missing name for implementation is an open question, not a `meaning` finding.
+- Keep a statement of fact as a statement. "Discounts are applied before tax" describes the data. Do not rewrite it as "The job MUST apply discounts before tax".
+- Do not ask for schema details that the author can look up, for example which column holds the store's time zone. Ask only about decisions: what the text means, or what to do in a case.
+- MUST NOT invent an output example. If the text is a spec or a doc and has no example, do not report it. Report a missing example (T4) only for the profile `prompts`.
+- MUST NOT mark a value as `[VALUE NEEDED]` if Readback gives a default. Example: the response language is the language of the request (L1).
+- If two or more style findings have the same rule, report them in one row.
+- MUST list `meaning` findings before `style` findings.
+- MUST NOT report a style finding as a reason to stop, ask, or block a task.
+- If the text has no violations of a part, say so. Do not invent findings to fill the table.
+- If the text is in a language without a pack in `lang/`, apply the rules of `readback.md`. Report that no pack exists.
+- Write the review in the language of the user.
 
 ## Steps
 
-### Mode: write
-1. Read the request. Read back the task in one sentence (R1).
-2. List the terms that you will use. Use TERMS.md if it exists.
-3. Write the text in Readback.
-4. Run the checks in the section "Checks".
-
 ### Mode: review
 1. Read the text.
-2. Find each violation. Record the rule ID, the line, and the problem.
-3. Return the review in the format in the section "Output".
-4. Do not rewrite the text.
+2. Find each violation. Record the line, the rule ID, the impact, the problem, and the fix.
+3. Return the review in the format of the section "Output". Do not change any file.
 
 ### Mode: rewrite
 1. Run the steps of mode `review`.
-2. Rewrite the text. Fix each violation.
-3. Return the review, then the rewritten text.
+2. List each requirement of the original text: each action, condition, limit, value, and output. Give each requirement a number.
+3. Write the new text. Fix each `meaning` finding. Fix each `style` finding if the fix does not change a requirement. Put each value that the original does not give in "Open questions", or in place as `[VALUE NEEDED: <what>]` if the sentence needs it.
+4. Check the new text against the list of step 2. For each requirement, find where the new text states it.
+5. If a requirement is missing, changed, weakened, strengthened, or new, fix the new text. Repeat step 4.
+6. Return the review, the preservation check, and the new text.
 
-## Checks
-
-1. Each instruction sentence has one action verb (S1).
-2. Each concept has one term in the whole text (W1).
-3. Each rule has one strength keyword (K1). Profile `prompts` only.
-4. The text states the stop condition and the output (K3, T4). Profile `prompts` only.
-5. Each sentence uses one language. English words appear only in backticks or in the loanword list (L4, L5).
-6. A prompt states its language and its response language (L1, L6). Profile `prompts` only.
-7. No two parts of the text contradict each other. Compare each step with the rules and the output (T3).
-8. Each rule states its scope. "All of this is read-only" fails: name what is read-only (W7).
+### Mode: write
+1. State the task in one sentence (R1).
+2. List the terms that you will use. Use TERMS.md if it exists.
+3. Write the text in Readback.
+4. Run the mode `review` on your own text. Fix each `meaning` finding.
 
 ## Output
 
-For `review` and `rewrite`, return a table:
+For `review` and `rewrite`, return a table, with `meaning` findings first:
 
-| Line | Rule | Problem | Fix |
+| Line | Rule | Impact | Problem | Fix |
+|---|---|---|---|---|
+| 22 | W6 | meaning | "between 0 and 200": reader A keeps a trip of 200 miles, reader B drops it | "0 ≤ `trip_distance_mi` ≤ 200" |
+| 8, 14 | S2 | style | 2 sentences have more than 25 words | Split them after "window." and "table." |
+
+Then give a one-line summary: `<N> meaning findings, <M> style findings.`
+
+For `rewrite`, after the table, return the preservation check:
+
+| # | Requirement in the original | Where in the new text | Status |
 |---|---|---|---|
-| 4 | W4 | "as needed" hides the condition | "If the table has more than 1M rows, ..." |
+| 1 | Drop rows with a duration of 0 or less | Rule 1, item 3 | kept |
 
-Then give a one-line summary: `<N> violations. Top rule: <ID>.`
-
-For `rewrite`, put the rewritten text after the table, in one block.
+Status is `kept`, `clarified` (same requirement, exact wording now), or `open question`. A rewrite with a `missing`, `changed`, `weakened`, `strengthened`, or `new` row is not finished.
+Then give the new text in one block. The new text ends with the section "Open questions", if it has any.

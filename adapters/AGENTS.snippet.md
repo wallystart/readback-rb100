@@ -1,6 +1,6 @@
 ## Language
 
-Write all prose in Readback (RB-100, v0.2), a controlled language. This applies to docs,
+Write all prose in Readback (RB-100, v0.3), a controlled language. This applies to docs,
 PR descriptions, and your responses. Code and quoted text are exempt.
 Code, code comments, and commit messages are always in English.
 Prose language: en (change it to the language of your team, for example: es).

@@ -24,7 +24,7 @@ Format: **term** — one-sentence meaning. Not: words that readers MUST NOT use 
 
 Add your project terms here. Delete the examples that you do not use.
 
-## Teams with two or more languages (rule L8)
+## Teams with two or more languages (rule W2)
 
 If your team writes prose in two or more languages, use a table instead of the lists.
 Add one column for each language. The `Code` column is the identifier in code, always in English.

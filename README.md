@@ -2,7 +2,7 @@
 
 [Español](README.es.md)
 
-**A controlled English for humans and AI agents.**
+**A controlled language for humans and AI agents.**
 Specification code: RB-100. Say "Readback". Cite "RB-100".
 One term, one meaning. One sentence, one instruction. Every answer reads back the task.
 
@@ -27,8 +27,8 @@ AI work has the same problem. You write an instruction. A model interprets it.
 If a word has two meanings, the model chooses one. A strong model chooses well
 more frequently than a weak model. You find the error only when the output is wrong.
 
-Readback moves the work from the model to the text. A text in Readback has one
-interpretation. A small model and a large model read the same instructions.
+Readback moves the work from the model to the text. The goal: each sentence has
+one reading, and each gap in the text becomes an explicit question, not a silent guess.
 
 ## What it covers
 
@@ -39,6 +39,9 @@ interpretation. A small model and a large model read the same instructions.
 | `responses` | Text from models | Chat answer, agent report, PR summary |
 
 ## The rules in one page
+
+The rules have two levels. **Meaning** rules: a violation can make two readers do different things. **Style** rules: a violation only makes the text slower to read. The skill reports meaning findings first, and a style finding never blocks a task.
+
 
 | Group | Rules |
 |---|---|
@@ -80,17 +83,29 @@ one column for each language, one column for the identifier in code.
 
 ## Does it work?
 
-We ran two small tests with a small model (Claude Haiku) on a Spanish prompt.
-Each prompt ran 3 times, in new sessions. Details: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
+We ran three small tests. Each run used a new session without other context. Details: [`tests/`](tests/).
 
-- **Vague prompt against Readback prompt.** With the vague prompt, the 3 runs read 3 different tasks.
-  With the Readback prompt, the 3 runs gave the same steps, the same stop conditions, and the same function.
-- **Same information, free style against Readback.** Most of the gain comes from the information:
-  the rules make the author write the facts that a model otherwise guesses. The style still changed
-  the result on control flow and scope. Stops in the middle of a paragraph: 0 of 3 runs put them in the code.
-  Stops in numbered steps: 3 of 3.
+- **Vague prompt against Readback prompt** (small model, 3 runs each). With the vague prompt, the 3 runs read
+  3 different tasks. With the Readback prompt, the 3 runs gave the same steps, stop conditions, and function.
+- **Same information, free style against Readback** (small model, 3 runs each). Most of the gain comes from the
+  information: the rules make the author write the facts that a model otherwise guesses. The style still changed
+  the result on control flow: stops in the middle of a paragraph reached the code in 0 of 3 runs; stops in
+  numbered steps, in 3 of 3.
+- **The skill itself** (v0.3). An independent reviewer compared each rewrite with its original: no requirement
+  lost, no value invented. On texts that were already well written, the review found 2 to 5 real gaps and no
+  invented problems. The reviewer called the result "mostly useful", and about 1 in 4 open questions "box-ticking".
 
-The tests are small: one task, one model, 15 runs. Each test also found gaps in the rules. The gaps became rule changes.
+The tests are small: a few tasks, two models, about 30 runs. Each test found gaps in the rules or the skill,
+and each gap became a change.
+
+## What it does not do
+
+- It does not check if the content is correct. It checks if the text can be read in one way only.
+  A review of a data spec still needs a person who knows the data. In our test on a real spec,
+  a domain review and a Readback review found different problems, and both were useful.
+- On a text that is already clear, it finds less. That is the expected result.
+- It can ask questions that the author finds obvious. The skill drops a finding when it cannot name
+  two different readings, but some questions remain.
 
 ## Use it
 
@@ -124,7 +139,7 @@ Copy the folder [`skills/readback/`](skills/readback/) to the skills folder of y
 For example, in Claude Code: `.claude/skills/readback/`. In the Claude app, zip the folder
 and add it as a skill.
 
-Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback".
+Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback". The default mode is `review`: it changes nothing.
 The skill includes the language packs. It detects the language of the text.
 The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each problem with its rule ID.
 
@@ -150,7 +165,7 @@ they quote the words to avoid.
 Add this line at the end of a document or a prompt:
 
 ```text
-Written in Readback (RB-100, v0.2), profile: prompts.
+Written in Readback (RB-100, v0.3), profile: prompts.
 ```
 
 ## Contribute
@@ -196,4 +211,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Written in Readback (RB-100, v0.2), profile: docs.
+Written in Readback (RB-100, v0.3), profile: docs.

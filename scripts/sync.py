@@ -15,6 +15,10 @@ TARGETS = {
     ),
 }
 
+# Copy the English vocabulary into the skill.
+for f in sorted((ROOT / "vocabulary").glob("*.md")):
+    TARGETS[f"skills/readback/vocabulary/{f.name}"] = NOTE.replace("/readback.md", f"/vocabulary/{f.name}") + f.read_text(encoding="utf-8")
+
 # Copy each language pack into the skill, so the skill folder is complete.
 for pack in sorted((ROOT / "lang").iterdir()):
     if not pack.is_dir() or pack.name.startswith("_"):
