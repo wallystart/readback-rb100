@@ -31,15 +31,15 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 1. Cuenta las filas de la tabla de origen.
 2. Si el conteo es 0, detén la tarea. Informa "La tabla de origen está vacía."
 3. Cuenta las claves de negocio que aparecen en 2 o más filas de la tabla de origen.
-4. Si el conteo es mayor que 0, lista las filas de esas claves. Detén la tarea.
+4. Si el conteo es mayor que 0, devuelve la tabla de verificaciones. Detén la tarea.
 5. Haz un join de la tabla de origen con la tabla de referencia por `customer_id`.
 6. Cuenta las filas de la tabla de origen sin `customer_id` en la tabla de referencia.
-7. Si el conteo es mayor que 0, lista esas filas. Detén la tarea.
+7. Si el conteo es mayor que 0, devuelve la tabla de verificaciones. Detén la tarea.
 8. Despliega el job `orders_load` con `databricks bundle deploy -t staging`.
 
 ## Salida
 Devuelve una función PySpark con esta firma: `check_orders(orders: DataFrame, customers: DataFrame) -> DataFrame`.
-La función NO DEBE desplegar: el paso 8 queda fuera de la función. La función no lista filas: devuelve solo la tabla de verificaciones.
+La función ejecuta los pasos 1 a 7. La función NO DEBE desplegar: el paso 8 queda fuera de la función.
 La función devuelve una tabla con una fila por verificación ejecutada y estas columnas:
 
 | Columna | Valores |
@@ -71,4 +71,5 @@ Escribe el código, los comentarios del código y los valores de `check` y `stat
 | K1, K4 | El prompt dice qué está prohibido, con NO DEBE. |
 | K3, T4 | El prompt dice cuándo parar y qué devolver. La salida lista todos los valores de `check` y `status`. |
 | T6 | La verificación de tabla vacía es un paso, en el lugar donde ocurre. |
+| T3 | Una versión anterior decía "lista las filas" en los pasos y "no lista filas" en la salida. Los 3 modelos de la prueba marcaron la contradicción. Ahora cada regla aparece una vez. |
 | W6 | El paso 3 nombra la unidad del conteo: claves, no filas. |

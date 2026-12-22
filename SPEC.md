@@ -138,6 +138,7 @@ return. Do not write "continue until done".
 
 **K4. State what is not allowed.** If an action has risk, write a MUST NOT
 rule for the action. Do not trust the reader to infer the limit.
+Give the scope of the rule: "MUST NOT write to any table", not "all of this is read-only".
 
 ### T — Structure
 
@@ -150,6 +151,8 @@ step that they apply to.
 
 **T3. State each rule once.** In one document, state a rule in one place.
 Refer to the rule by its heading or ID. Two copies of a rule drift apart.
+A step and an output section that give different instructions for the same
+case are two copies of one rule.
 
 **T4. Define inputs and outputs.** For a task, state the inputs, the output
 format, and an example of the output. If an output field has a fixed set of
@@ -251,6 +254,9 @@ Use these tests to check a text.
    sentence changes meaning, a term has two meanings (W1).
 3. **The count test.** Count the action verbs in each instruction sentence. If
    a sentence has more than one, split it (S1).
+4. **The contradiction test.** Compare each step with the rules and the output
+   section. If two parts give different instructions for the same case, the
+   text fails (T3).
 
 ## 6. Conformance
 

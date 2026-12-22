@@ -12,6 +12,7 @@
 - New Spanish example and the first weak-reader test results in `tests/weak-reader/`.
 - The skill includes the language packs.
 - New `README.es.md`.
+- Test 2 (same information, different style). T3: a step and an output that disagree are two copies of one rule. K4: give the scope of each rule. New contradiction test. The skill checks contradictions and scope.
 
 ## v0.1 — 2026-12-21
 

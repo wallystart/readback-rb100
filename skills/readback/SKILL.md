@@ -57,6 +57,8 @@ If the text is in Spanish, also read [lang/es/readback.es.md](lang/es/readback.e
 4. The text states the stop condition and the output (K3, T4). Profile `prompts` only.
 5. Each sentence uses one language. English words appear only in backticks or in the loanword list (L4, L5).
 6. A prompt states its language and its response language (L1, L6). Profile `prompts` only.
+7. No two parts of the text contradict each other. Compare each step with the rules and the output (T3).
+8. Each rule states its scope. "All of this is read-only" fails: name what is read-only (W7).
 
 ## Output
 

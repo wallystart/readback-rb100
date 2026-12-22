@@ -80,12 +80,17 @@ one column for each language, one column for the identifier in code.
 
 ## Does it work?
 
-We ran the weak-reader test (SPEC section 5) on a Spanish prompt. A small model read each
-version 3 times. With the vague version, the 3 runs read 3 different tasks. With the
-Readback version, the 3 runs gave the same steps, the same stop conditions, the same status
-values, and the same function. The test also found 5 gaps, which became rule changes.
-Details and method: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
-The test is small: one task, one model, 9 runs.
+We ran two small tests with a small model (Claude Haiku) on a Spanish prompt.
+Each prompt ran 3 times, in new sessions. Details: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
+
+- **Vague prompt against Readback prompt.** With the vague prompt, the 3 runs read 3 different tasks.
+  With the Readback prompt, the 3 runs gave the same steps, the same stop conditions, and the same function.
+- **Same information, free style against Readback.** Most of the gain comes from the information:
+  the rules make the author write the facts that a model otherwise guesses. The style still changed
+  the result on control flow and scope. Stops in the middle of a paragraph: 0 of 3 runs put them in the code.
+  Stops in numbered steps: 3 of 3.
+
+The tests are small: one task, one model, 15 runs. Each test also found gaps in the rules. The gaps became rule changes.
 
 ## Use it
 

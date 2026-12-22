@@ -55,9 +55,15 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 
 ## ¿Funciona?
 
-Probamos un prompt en español con un modelo chico, 3 veces por versión. Con la versión vaga,
-las 3 lecturas entendieron 3 tareas distintas. Con la versión Readback, las 3 lecturas dieron
-los mismos pasos, las mismas condiciones de parada y la misma función.
+Hicimos dos pruebas chicas con un modelo chico, 3 lecturas por versión.
+
+- **Prompt vago contra prompt Readback.** Con el prompt vago, las 3 lecturas entendieron 3 tareas distintas.
+  Con Readback, las 3 lecturas dieron los mismos pasos, las mismas condiciones de parada y la misma función.
+- **Misma información, estilo libre contra Readback.** La mayor parte de la mejora viene de la información:
+  las reglas obligan al autor a escribir lo que el modelo, si no, adivina. El estilo igual cambió el resultado
+  en el flujo de control: con las paradas en medio de un párrafo, 0 de 3 lecturas las pusieron en el código.
+  Con pasos numerados, 3 de 3.
+
 Detalles: [`tests/weak-reader/RESULTS.md`](tests/weak-reader/RESULTS.md).
 
 La especificación completa está en inglés: [`SPEC.md`](SPEC.md). Si este texto y el texto en inglés
