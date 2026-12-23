@@ -110,7 +110,7 @@ The method, the prompts, and the results are in [`tests/`](tests/). The repo doe
      6 findings, and 3 of them were noise. On a vague prompt, the rewrite weakened 1 of 16 requirements. A data spec
      had an undefined case that the skill did not find.
 
-5. **v0.4 draft.** The mode `terms` found 4 of 4 planted synonym groups in a sample repo of 5 files. On 3 real repos, it found 34 groups: 15 real, 14 minor, and 5 noise. 127 of 130 cited locations pointed to the term. One of the 3 repos is this repo. On a private repo (177 files), it found 14 groups: 7 real, 6 unclear, and 1 noise.
+5. **v0.4.** The mode `terms` found 4 of 4 planted synonym groups in a sample repo of 5 files. On 3 real repos, it found 34 groups: 15 real, 14 minor, and 5 noise. 127 of 130 cited locations pointed to the term. One of the 3 repos is this repo. On a private repo (177 files), it found 14 groups: 7 real, 6 unclear, and 1 noise.
    The rules for dates and numbers gave a finding for each planted case in 4 of 4 runs.
    The cases were `by Friday`, `1/2`, `1.000`, and a percentage with no base.
    An audit of v0.4 ran one review 5 times. It gave 5 to 7 meaning findings, and 4 findings appeared in fewer than 3 of 5 runs.

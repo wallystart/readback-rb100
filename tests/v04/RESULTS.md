@@ -1,4 +1,4 @@
-# Tests: RB-100 v0.4 draft, 2026-12-23
+# Tests: RB-100 v0.4, 2026-12-23
 
 Sonnet ran the skill, one run per test, in a new session. The author wrote the expected result before the run. The expected result and the results are in one commit, so the order cannot be checked from git.
 

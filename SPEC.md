@@ -3,7 +3,7 @@
 Readback is a controlled English for text that humans and AI models both read:
 documentation, prompts, agent instructions, and AI responses.
 
-Specification code: RB-100. Status: draft. Version: 0.4 (draft).
+Specification code: RB-100. Status: draft. Version: 0.4.0.
 
 ## 1. Purpose
 

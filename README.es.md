@@ -82,7 +82,7 @@ El método, los prompts y los resultados están en [`tests/`](tests/). El repo n
      hallazgos, y 3 eran ruido. En un prompt vago, la reescritura debilitó 1 de 16 requisitos. Una spec tenía un caso sin
      definir que el skill no encontró.
 
-5. **Borrador v0.4.** El modo `terms` encontró los 4 grupos de sinónimos plantados en un repo de ejemplo de 5 archivos. En 3 repos reales, uno de ellos este repo, encontró 34 grupos: 15 reales, 14 menores y 5 de ruido. 127 de 130 ubicaciones citadas apuntaban al término. En un repo privado (177 archivos), encontró 14 grupos: 7 reales, 6 dudosos y 1 de ruido. Las
+5. **v0.4.** El modo `terms` encontró los 4 grupos de sinónimos plantados en un repo de ejemplo de 5 archivos. En 3 repos reales, uno de ellos este repo, encontró 34 grupos: 15 reales, 14 menores y 5 de ruido. 127 de 130 ubicaciones citadas apuntaban al término. En un repo privado (177 archivos), encontró 14 grupos: 7 reales, 6 dudosos y 1 de ruido. Las
    reglas de fechas y números marcaron cada caso plantado (`para el viernes`, `1/2`, `1.000`, un porcentaje sin base) en 4 de 4
    ejecuciones. Una auditoría de la v0.4 corrió una revisión 5 veces: dio de 5 a 7 hallazgos de significado, y 4 hallazgos aparecieron
    en menos de 3 de las 5 ejecuciones.
