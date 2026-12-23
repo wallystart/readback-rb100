@@ -14,6 +14,7 @@ Readback is a controlled language. One term has one meaning. One sentence has on
 | Always, before you start | [readback.md](readback.md) |
 | The text is in Spanish | [lang/es/readback.es.md](lang/es/readback.es.md) |
 | You rewrite or write Spanish text | Also [lang/es/loanwords.md](lang/es/loanwords.md) and [lang/es/avoid.md](lang/es/avoid.md) |
+| The mode `terms`, before the draft `TERMS.md` | [TERMS.template.md](TERMS.template.md) |
 | You need a verb or a replacement for a vague word | English: [vocabulary/verbs.md](vocabulary/verbs.md), [vocabulary/avoid.md](vocabulary/avoid.md). Other languages: `lang/<code>/verbs.md`, `lang/<code>/avoid.md` |
 
 Do not read the other files unless the user asks.
@@ -72,13 +73,14 @@ Do not read the other files unless the user asks.
 Use this mode to find one concept with two or more names across many files (rule W1), and to propose a `TERMS.md`.
 
 1. List the files to read: Markdown, text, prompts, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, and the comments and docstrings in code. Skip generated files, lock files, and folders such as `node_modules`, `.git`, `dist`, and `build`.
-2. If the list has more than 200 files, ask the user which folders to read. Report how many files you read and how many you skipped.
-3. Read each file. Collect the nouns and verbs that name a concept of the project.
-4. Group the names that refer to one concept. Examples: "dataset", "source table", and "input"; "run", "execute", and "trigger" for one job action.
-5. For each group, apply the two-readers test: two competent readers could think that the names mean two different things. If they could not, drop the group.
-6. For each group, count the uses of each name and record 2 file locations per name.
-7. Propose one term for each group. Prefer the name that the code uses, then the most frequent name.
-8. Return the output of the section "Output for terms". Do not change any file.
+2. Count the files in the list before you read them. If the list has more than 200 files, ask the user which folders to read.
+3. Read each file in the list. MUST NOT skip a file because you think that it is a copy of another file. If you do not read a file, report it as skipped, with the reason.
+4. Collect the nouns and verbs that name a concept of the project.
+5. Group the names that refer to one concept. Examples: "dataset", "source table", and "input"; "run", "execute", and "trigger" for one job action.
+6. For each group, apply the two-readers test: two competent readers could think that the names mean two different things. If they could not, drop the group.
+7. For each group, count the uses of each name and record 2 file locations per name. Before you write a location, search that file and confirm that the name is on that line.
+8. Propose one term for each group. Prefer the name that the code uses, then the most frequent name.
+9. Return the output of the section "Output for terms". Do not change any file.
 
 ### Mode: write
 1. State the task in one sentence (R1).
@@ -95,8 +97,9 @@ Return a table, with the groups that have the most uses first:
 |---|---|---|---|
 | The table that the pipeline reads | source table | dataset (14), input (6), raw table (3) | `docs/load.md:12`, `prompts/check.md:4` |
 
-Then give the summary line: `<N> files read, <M> files skipped, <G> groups found.`
-Then give a draft `TERMS.md` in the format of `TERMS.template.md`, with a "Not:" list for each term.
+Then give the summary line: `<N> files opened, <S> files seen only in search results, <M> files skipped, <F> files out of scope (other formats), <G> groups found.` After the line, give the reason for each group of skipped files.
+Then give a draft `TERMS.md` in the format of [TERMS.template.md](TERMS.template.md), with a "Not:" list for each term.
+If you saw a contradiction between files that is not a group of names, list it after the draft, in a section "Other findings". Give 5 items or fewer, each with its file locations. Do not search for these items.
 Ask the user to confirm each term before anyone changes a file.
 
 ## Output

@@ -50,7 +50,24 @@ The 2 wrong locations in readback-rb100 point to the right line, with another fo
 
 In all 3 repos, the skill changed no file and asked the user to confirm each term. For darkreader, the skill asked 8 questions that decide groups, for example whether "v5 Preview" and "new design" are the same interface.
 
-Not tested: the question above 200 files. The prompt for darkreader gave the answer (which folders to read) before the run. The skill used those folders, but its output did not show the question. A new test must give no folders.
+### A private repo
+
+The author also ran the mode `terms` on a private repo of agent skills, with Claude Code and Sonnet. This report gives counts only. No content of that repo is in this repository.
+
+| Files in scope | Files opened | Files skipped | Groups | Real | Unclear | Noise | Locations that match |
+|---|---|---|---|---|---|---|---|
+| 177 | 86, and 21 seen only in search results | 70 | 14 | 7 | 6 | 1 | 61 of 67 |
+
+The skill changed no file. A hash check of all files confirmed it. Of the 6 unclear groups, 3 have names that a reader can hardly confuse, and in 3 the names can mean different things.
+
+This run found 3 defects of the skill. Version v0.4 fixes them:
+- The skill skipped 70 files because it assumed that they were copies, and it did not check. The skill now MUST NOT skip a file for this reason.
+- 6 locations did not have the name on the cited line. The skill now searches the file before it writes a location.
+- The skill folder did not have `TERMS.template.md`, so the skill made its own format. The file is now in the skill folder. The summary line now separates files opened, files seen only in search results, files skipped, and files out of scope.
+
+The skill also reported 4 contradictions that are not groups of names, for example a query that omits a filter that other files require. The new section "Other findings" keeps such items, 5 or fewer.
+
+Not tested: the question above 200 files. The prompt for darkreader gave the answer (which folders to read) before the run. The skill used those folders, but its output did not show the question. A new test must give no folders. The private repo had 177 files in scope, below the limit, so the skill did not ask.
 
 ## Limits
 
