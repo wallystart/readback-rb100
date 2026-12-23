@@ -65,6 +65,19 @@ This run found 3 defects of the skill. Version v0.4 fixes them:
 - 6 locations did not have the name on the cited line. The skill now searches the file before it writes a location.
 - The skill folder did not have `TERMS.template.md`, so the skill made its own format. The file is now in the skill folder. The summary line now separates files opened, files seen only in search results, files skipped, and files out of scope.
 
+A second run, with the fixes (commit `ec4b689`), gave these counts:
+
+| Files opened | Files seen only in search results | Files skipped | Groups | Real | Unclear | Noise | Locations that match |
+|---|---|---|---|---|---|---|---|
+| 70 | 107 (52 for comments only) | 0 | 10 | 7 | 3 | 0 | 20 of 20 |
+
+The 3 fixes worked: 0 files skipped, 0 wrong locations, and the template format. The number of groups changed from 14 to 10 between the two runs, and both runs found 7 real groups.
+
+This run found 3 more defects. Version v0.4 fixes them:
+- The skill reported 267 files out of scope. The correct number is 89. The difference is the 178 files in `.git`. The skill now does not count files in skipped folders.
+- The skill gave 2 locations for each group, not for each name. The example table in `SKILL.md` showed 2 locations for each group, so the example contradicted the rule. The example now shows 2 locations for each name.
+- "Read each file" did not say how to read a code file. The skill now opens each prose file, and searches each code file for its comments and docstrings.
+
 The skill also reported 4 contradictions that are not groups of names, for example a query that omits a filter that other files require. The new section "Other findings" keeps such items, 5 or fewer.
 
 Not tested: the question above 200 files. The prompt for darkreader gave the answer (which folders to read) before the run. The skill used those folders, but its output did not show the question. A new test must give no folders. The private repo had 177 files in scope, below the limit, so the skill did not ask.

@@ -72,9 +72,9 @@ Do not read the other files unless the user asks.
 ### Mode: terms
 Use this mode to find one concept with two or more names across many files (rule W1), and to propose a `TERMS.md`.
 
-1. List the files to read: Markdown, text, prompts, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, and the comments and docstrings in code. Skip generated files, lock files, and folders such as `node_modules`, `.git`, `dist`, and `build`.
+1. List the files to read: Markdown, text, prompts, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, and the comments and docstrings in code. Skip generated files, lock files, and folders such as `node_modules`, `.git`, `dist`, and `build`. Do not count the files in these folders anywhere in the output.
 2. Count the files in the list before you read them. If the list has more than 200 files, ask the user which folders to read.
-3. Read each file in the list. MUST NOT skip a file because you think that it is a copy of another file. If you do not read a file, report it as skipped, with the reason.
+3. Open each prose file in the list (Markdown, text, prompts). For a code file, a search for its comments and docstrings is enough. MUST NOT skip a file because you think that it is a copy of another file. If you do not read a file, report it as skipped, with the reason.
 4. Collect the nouns and verbs that name a concept of the project.
 5. Group the names that refer to one concept. Examples: "dataset", "source table", and "input"; "run", "execute", and "trigger" for one job action.
 6. For each group, apply the two-readers test: two competent readers could think that the names mean two different things. If they could not, drop the group.
@@ -91,13 +91,13 @@ Use this mode to find one concept with two or more names across many files (rule
 
 ## Output for terms
 
-Return a table, with the groups that have the most uses first:
+Return a table, with the groups that have the most uses first. In the column "Where", give 2 locations for each name, not for each group:
 
 | Concept | Proposed term | Other names (uses) | Where |
 |---|---|---|---|
-| The table that the pipeline reads | source table | dataset (14), input (6), raw table (3) | `docs/load.md:12`, `prompts/check.md:4` |
+| The table that the pipeline reads | source table | dataset (14), input (6), raw table (3) | source table: `docs/load.md:12`, `src/load.py:3`. dataset: `prompts/check.md:4`, `docs/design.md:20`. input: `docs/runbook.md:7`, `prompts/check.md:9`. raw table: `docs/design.md:31`, `README.md:15` |
 
-Then give the summary line: `<N> files opened, <S> files seen only in search results, <M> files skipped, <F> files out of scope (other formats), <G> groups found.` After the line, give the reason for each group of skipped files.
+Then give the summary line: `<N> files opened, <S> code files searched for comments only, <M> files skipped, <F> files out of scope (other formats, not in skipped folders), <G> groups found.` After the line, give the reason for each group of skipped files.
 Then give a draft `TERMS.md` in the format of [TERMS.template.md](TERMS.template.md), with a "Not:" list for each term.
 If you saw a contradiction between files that is not a group of names, list it after the draft, in a section "Other findings". Give 5 items or fewer, each with its file locations. Do not search for these items.
 Ask the user to confirm each term before anyone changes a file.

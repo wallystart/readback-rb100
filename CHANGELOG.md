@@ -3,7 +3,7 @@
 ## v0.4 (draft, branch `v0.4`)
 - New `TERMS.md` with the terms of this project. The mode `terms` found the groups in this repo. One term each now for: core rules, run (`ejecución`), small model, and remove duplicates (`quitar duplicados`).
 - Tests: the mode `terms` on 3 public repos and 1 private repo (counts only) (test 3 in `tests/v04/RESULTS.md`).
-- Mode `terms`: MUST NOT skip a file as a copy without a check. Search each location before citing it. `TERMS.template.md` is now in the skill folder. The summary line separates files opened, seen only in search results, skipped, and out of scope. New section "Other findings" for contradictions that are not groups of names.
+- Mode `terms`: MUST NOT skip a file as a copy without a check. Search each location before citing it. `TERMS.template.md` is now in the skill folder. The summary line separates files opened, seen only in search results, skipped, and out of scope. New section "Other findings" for contradictions that are not groups of names. After a second private run: files in skipped folders are not counted, the example gives 2 locations for each name, and the skill opens prose files and searches code files for comments.
 - W6: dates as `YYYY-MM-DD`, deadlines with a time zone, numbers without formats that change between languages, percentages with a base.
 - K2: state what to do when a value is missing: ask, assume and label, or stop. The default is to ask.
 - T4: state who reads the output, its length, and the test that it must pass.
