@@ -46,7 +46,7 @@ The rules have two levels of impact:
 
 ## Part 2 — Style
 
-- W3. Use these verbs with one meaning each: add, ask, call, check (no change), compare, copy, count, create (new), delete (destroy), find, fix, list, load, merge, move, read, remove (from a list), report, return, run (and wait), skip (one step), start (no wait), stop (whole task), test, update, validate, write.
+- W3. Use these verbs with one meaning each: add, ask, call, check (no change), compare, copy, count, create (new), delete (destroy), find, fix, list, load, merge, move, read, remove (from a list), report, return, run (and wait), skip (one step), start (no wait), stop (whole task), test, update, validate, write. Report another verb only if it has two meanings in the text.
 - W5. Expand an abbreviation the first time: "Company Staging Model (CSM)".
 - W7. Repeat the noun. Do not start a sentence with "it", "this", or "that" if two nouns can match.
 - S1. One instruction per sentence. Start it with the verb: "Check the key." A rule with a keyword can start with the condition or the keyword: "If X, MUST Y."

@@ -46,7 +46,7 @@ Las reglas tienen dos niveles de impacto:
 
 ## Parte 2 — Estilo
 
-- W3. Usa los verbos de `lang/es/verbs.md`, con un solo significado cada uno: verificar (sin cambios), crear (nuevo), eliminar (destruir), quitar (de una lista), ejecutar (y esperar), iniciar (sin esperar), omitir (un paso), detener (toda la tarea).
+- W3. Usa los verbos de `lang/es/verbs.md`, con un solo significado cada uno: verificar (sin cambios), crear (nuevo), eliminar (destruir), quitar (de una lista), ejecutar (y esperar), iniciar (sin esperar), omitir (un paso), detener (toda la tarea). Marca otro verbo solo si tiene dos significados en el texto.
 - W5. Escribe la forma completa de una sigla la primera vez: "Modelo de Staging de Compañía (CSM)".
 - W7. Repite el sustantivo. No uses "dicho", "el mismo", "lo anterior" ni "este" si hay dos sustantivos posibles.
 - S1. Una instrucción por oración. Empieza con el verbo en imperativo: "Verifica la clave." Una regla con palabra clave puede empezar con la condición o con la palabra clave: "Si X, DEBE Y."
