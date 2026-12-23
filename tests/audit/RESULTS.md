@@ -32,7 +32,7 @@ Haiku, 3 runs on the original and 3 runs on the rewrite.
 | Measure | Original | Rewrite |
 |---|---|---|
 | Same order of the main steps | No (14, 18, and 14 actions) | Yes, 3 of 3 (15, 12, and 12 actions) |
-| Threshold for a large invoice | Invented in 3 of 3 runs: 50,000, 50,000, and 100,000 USD | Not invented, 3 of 3 |
+| Threshold for a large invoice | Invented in 3 of 3 runs: 50000, 50000, and 100000 USD | Not invented, 3 of 3 |
 | Stops for missing values | No | Yes, 3 of 3 |
 
 The rewrite did not make the 3 runs agree on every detail. Two runs removed duplicates by `invoice_id`, and one run by the

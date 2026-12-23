@@ -13,7 +13,7 @@ Después:         Verifica cada valor de origen contra la tabla de referencia.
 ```
 
 En `review` y `rewrite`, el skill no inventa valores. Los pregunta, o los marca con `[VALUE NEEDED]`. El autor escribió las respuestas.
-En `write`, el skill puede elegir un valor, y marca cada elección como supuesto.
+En `write`, el skill puede elegir un valor, y marca sus elecciones principales como supuestos. En una auditoría, no marcó 1 elección.
 
 ## Por qué
 
@@ -59,7 +59,7 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 
 ## ¿Funciona?
 
-Hicimos cuatro pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada lectura corrió en una sesión nueva.
+Hicimos cinco pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada lectura corrió en una sesión nueva.
 El método, los prompts y los resultados están en [`tests/`](tests/). El repo no publica las salidas completas de las pruebas.
 
 1. **Prompt vago contra prompt Readback.** Haiku leyó cada prompt 3 veces. Con el vago, las 3 lecturas entendieron 3 tareas distintas.
@@ -82,6 +82,11 @@ El método, los prompts y los resultados están en [`tests/`](tests/). El repo n
      hallazgos, y 3 eran ruido. En un prompt vago, la reescritura debilitó 1 de 16 requisitos. Una spec tenía un caso sin
      definir que el skill no encontró.
 
+5. **Borrador v0.4.** El modo `terms` encontró los 4 grupos de sinónimos plantados en un repo de ejemplo de 5 archivos. Las
+   reglas de fechas y números marcaron cada caso plantado (`para el viernes`, `1/2`, `1.000`, un porcentaje sin base) en 4 de 4
+   corridas. Una auditoría de la v0.4 corrió una revisión 5 veces: dio de 5 a 7 hallazgos de significado, y 4 hallazgos aparecieron
+   en menos de 3 de las 5 corridas.
+
 Las pruebas son chicas y usan una sola familia de modelos. Los problemas abiertos están en [`tests/`](tests/).
 
 ## Qué no hace
@@ -99,4 +104,4 @@ son distintos, vale el inglés.
 
 ---
 
-Escrito en Readback (RB-100, v0.3), perfil: docs.
+Escrito en Readback (RB-100, v0.4), perfil: docs.

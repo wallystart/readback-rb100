@@ -25,5 +25,8 @@ Raw outputs: this repo does not publish the outputs of the tests. It publishes t
 | A rewrite of a prompt left out the language line (L1). One run then wrote code comments in Spanish. | Test 4 | Fixed: the second audit found the line. |
 | A rewrite turned a statement of fact into an instruction. | Test 3 | The skill now keeps statements of fact. Not tested again. |
 | We calibrated the review of clear texts with the same texts that measured it. | Test 3 | Test 4 used new texts. |
+| The review is not stable. An audit ran one review 5 times: 5, 6, 6, 6, and 7 meaning findings. A real gap (what to do if a restore fails) appeared in 2 of 5 runs. Two findings that the auditor judged as noise appeared in 5 of 5 runs. | Audit of v0.4 | Open. |
+| In the profile `responses`, the review did not apply R4 in 2 of 2 runs. | Audit of v0.4 | The skill now checks R1, R3, and R4 one by one. Not tested again. |
+| The changes to K2 and T4 in v0.4 have no test. | Audit of v0.4 | Open. |
 | All tests used one family of models. | All | Open. Tests with other models are welcome. |
 | The Vale styles miss irregular passives and most mixed-language sentences. | Test 4 | Documented as a limit. |

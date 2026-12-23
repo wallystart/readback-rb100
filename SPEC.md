@@ -84,7 +84,7 @@ use an abbreviation that has two meanings in your domain.
 "several", "large", "recent", or "soon".
 
 > Wrong: Use a sample of recent rows.
-> Right: Use 1,000 rows from the last 7 days.
+> Right: Use 1000 rows from the last 7 days.
 
 Name the unit of each count: rows, groups, keys, files.
 

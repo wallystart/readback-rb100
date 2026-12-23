@@ -5,6 +5,7 @@ level: warning
 ignorecase: true
 nonword: true
 tokens:
+  - \bnext (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b
   - \bby (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)\b
   - \b(?:next|this) (?:week|month)\b
   - \bend of (?:day|week|month)\b

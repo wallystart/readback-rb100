@@ -7,7 +7,8 @@
 - T4: state who reads the output, its length, and the test that it must pass.
 - Skill: new mode `terms`. It finds one concept with two or more names across a repo and proposes a `TERMS.md`.
 - Vale: new `Dates` rules for English and Spanish.
-- New tests in `tests/v04/`.
+- New tests in `tests/v04/`. The changes to K2 and T4 are not tested yet.
+- Fixes from the audit of v0.4: numbers in the examples follow W6, the skill checks R1, R3, and R4 for the profile `responses`, the README states the limits of `terms` and the stability results.
 
 ## v0.3.2 — 2026-12-22
 

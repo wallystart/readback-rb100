@@ -1,6 +1,6 @@
 ---
 name: readback
-description: Write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback (RB-100), or find one concept with many names across a repo, a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "find synonyms in this repo", "build a TERMS.md", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
+description: Readback (RB-100) is a controlled language that removes ambiguity for humans and models. Use this skill to write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback, or to find one concept with many names across a repo. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "find synonyms in this repo", "build a TERMS.md", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
 ---
 
 # Readback
@@ -33,7 +33,7 @@ Do not read the other files unless the user asks.
 - MUST NOT invent a value. If a value that changes what the reader does is missing, write `[VALUE NEEDED: <what>]`. Do not mark missing values that only affect style, for example the full name of an abbreviation that the reader does not need.
 - If a term has two possible meanings, ask the user. Do not choose.
 - MUST give each finding an impact: `meaning` or `style`. A rule in Part 2 of `readback.md` always gives a `style` finding. A rule in Part 1 gives a `meaning` finding only if the finding passes the two-readers test.
-- MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`.
+- MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`. Exception: in the profile `responses`, a finding for R1, R3, or R4 does not need the two-readers test.
 - MUST NOT ask for behavior in a case that the text does not need to cover. Example: a runbook that says "if fewer than 24 files, stop" does not need a rule for "more than 24 files", unless a step depends on it.
 - MUST NOT report a verb only because it is not in the approved list. Report a verb (W3) only if it has two meanings in the text.
 - When you remove a vague word, keep what it meant as an open question. Example: "the recent rate" becomes "the rate [VALUE NEEDED: how recent]". Do not delete the limit.
@@ -57,7 +57,8 @@ Do not read the other files unless the user asks.
 ### Mode: review
 1. Read the text.
 2. Find each violation. Record the line, the rule ID, the impact, the problem, and the fix.
-3. Return the review in the format of the section "Output". Do not change any file.
+3. For the profile `responses`, check R1, R3, and R4 one by one. A response that does not say what it left undone fails R4, even if it has one reading. Report it as R4, not as W4 or W6.
+4. Return the review in the format of the section "Output". Do not change any file.
 
 ### Mode: rewrite
 1. Run the steps of mode `review`.
@@ -82,7 +83,7 @@ Use this mode to find one concept with two or more names across many files (rule
 ### Mode: write
 1. State the task in one sentence (R1).
 2. List the terms that you will use. Use TERMS.md if it exists.
-3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`.
+3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`. This includes lengths, limits, counts, and formats.
 4. Run the mode `review` on your own text. Fix each `meaning` finding.
 5. After the text, list each `[ASSUMED]` value. Ask the user to confirm each one.
 

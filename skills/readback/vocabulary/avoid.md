@@ -20,7 +20,7 @@ The optional Vale package in `tools/vale/` checks for most of them.
 | Avoid | Write instead |
 |---|---|
 | as needed, when needed, if needed, if necessary, where applicable | "If <condition>, <action>." |
-| appropriate, relevant, applicable, suitable | The criteria: "tables with more than 1,000 rows" |
+| appropriate, relevant, applicable, suitable | The criteria: "tables with more than 1000 rows" |
 | sometimes, usually, often, typically, normally | The condition: "If the file is a CSV, ..." |
 | as appropriate, as required | The condition, or delete the phrase |
 

@@ -20,7 +20,7 @@ El paquete opcional de Vale en `tools/vale/styles/ReadbackES/` detecta la mayor�
 | Evitar | Escribir |
 |---|---|
 | según corresponda, cuando sea necesario, de ser necesario, si fuera necesario, en caso de ser necesario | "Si <condición>, <acción>." |
-| adecuado, apropiado, pertinente, oportuno, conveniente | El criterio: "las tablas con más de 1.000 filas" |
+| adecuado, apropiado, pertinente, oportuno, conveniente | El criterio: "las tablas con más de 1000 filas" |
 | a veces, normalmente, generalmente, habitualmente, por lo general | La condición: "Si el archivo es un CSV, ..." |
 | en lo posible, en la medida de lo posible | La condición, o borra la frase |
 

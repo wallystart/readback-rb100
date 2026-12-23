@@ -5,6 +5,7 @@ level: warning
 ignorecase: true
 nonword: true
 tokens:
+  - \bel (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo) que viene\b
   - \bpara el (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b
   - \b(?:la semana|el mes) que viene\b
   - \bfin de (?:mes|semana|día)\b

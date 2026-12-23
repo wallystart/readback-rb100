@@ -1,6 +1,6 @@
 # Tests: RB-100 v0.4 draft, 2026-12-23
 
-Sonnet ran the skill, one run per test, in a new session. The author wrote the expected result before the run.
+Sonnet ran the skill, one run per test, in a new session. The author wrote the expected result before the run. The expected result and the results are in one commit, so the order cannot be checked from git.
 
 ## Test 1: mode `terms` on a sample repo
 
@@ -24,10 +24,11 @@ The skill changed no file and asked the user to confirm each term.
 
 Input: [`dates-prompt.en.md`](dates-prompt.en.md).
 
-The review found 5 meaning findings: "by Friday" (no date, time, or time zone), "1/12" (12 January or 1 December, and the bound), no cost period, "grew more than 15%" (no base), and the scope of "flag any job".
+Our run found 5 meaning findings. An audit ran the same prompt 2 more times and got 9 and 8. All 3 runs found these 5: "by Friday" (no date, time, or time zone), "1/12" (12 January or 1 December, and the bound), no cost period, "grew more than 15%" (no base), and the scope of "flag any job".
 It reported "1,000 USD" as a style finding, because in this sentence no reader can take two readings.
 
 ## Limits
 
 - One run per test. The results can change between runs.
+- No test covers the changes to K2 (what to do when a fact is missing) and T4 (reader, length, and test of the output) yet. In 4 audit reviews of prompts, K2 appeared 1 time, and each part of T4 appeared in some runs only.
 - The sample repo is small (5 files). A real repo has more files and more noise.

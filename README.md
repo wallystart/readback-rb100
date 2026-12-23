@@ -14,7 +14,7 @@ After:       Check each source value against the reference mappings.
 ```
 
 In `review` and `rewrite`, the skill does not invent values. It asks, or it marks them `[VALUE NEEDED]`. The author wrote the answers.
-In `write`, the skill can choose a value, and it marks each choice as an assumption.
+In `write`, the skill can choose a value, and it marks its main choices as assumptions. In an audit, it missed 1 choice.
 
 ## Why
 
@@ -87,7 +87,7 @@ one column for each language, one column for the identifier in code.
 
 ## Does it work?
 
-We ran four small tests. All model runs used Claude models: Haiku, Sonnet, and Opus. Each run used a new session.
+We ran five small tests. All model runs used Claude models: Haiku, Sonnet, and Opus. Each run used a new session.
 The method, the prompts, and the results are in [`tests/`](tests/). The repo does not publish the raw outputs of the tests.
 
 1. **Vague prompt against Readback prompt.** Haiku read each prompt 3 times. With the vague prompt, the 3 runs read
@@ -109,6 +109,11 @@ The method, the prompts, and the results are in [`tests/`](tests/). The repo doe
    - Second audit (v0.3.1): on a clear runbook, 1 of 3 meaning findings was noise. A second run on the same text gave
      6 findings, and 3 of them were noise. On a vague prompt, the rewrite weakened 1 of 16 requirements. A data spec
      had an undefined case that the skill did not find.
+
+5. **v0.4 draft.** The mode `terms` found 4 of 4 planted synonym groups in a sample repo of 5 files.
+   The rules for dates and numbers gave a finding for each planted case in 4 of 4 runs.
+   The cases were `by Friday`, `1/2`, `1.000`, and a percentage with no base.
+   An audit of v0.4 ran one review 5 times. It gave 5 to 7 meaning findings, and 4 findings appeared in fewer than 3 of 5 runs.
 
 The tests are small, and all of them use one family of models. Open problems are in [`tests/`](tests/).
 
@@ -156,7 +161,7 @@ and add it as a skill.
 
 Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback". The default mode is `review`: it changes nothing.
 The skill includes the language packs. It detects the language of the text.
-The skill has 4 modes: `review`, `rewrite`, `write`, and `terms`. A review lists each problem with its rule ID. The mode `terms` reads a whole repo, finds one concept with two or more names, and proposes a `TERMS.md`.
+The skill has 4 modes: `review`, `rewrite`, `write`, and `terms`. A review lists each problem with its rule ID. The mode `terms` reads the docs, prompts, and code comments of a repo, finds one concept with two or more names, and proposes a `TERMS.md`. Above 200 files, it asks which folders to read.
 
 ### Optional: lint with Vale
 
@@ -178,7 +183,7 @@ sentences. Use the skill for a full review. Do not lint `SPEC.md` and the `vocab
 Add this line at the end of a document or a prompt:
 
 ```text
-Written in Readback (RB-100, v0.3), profile: prompts.
+Written in Readback (RB-100, v0.4), profile: prompts.
 ```
 
 ## Contribute
@@ -224,4 +229,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Written in Readback (RB-100, v0.3), profile: docs.
+Written in Readback (RB-100, v0.4), profile: docs.
