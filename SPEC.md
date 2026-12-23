@@ -3,7 +3,7 @@
 Readback is a controlled English for text that humans and AI models both read:
 documentation, prompts, agent instructions, and AI responses.
 
-Specification code: RB-100. Status: draft. Version: 0.3.
+Specification code: RB-100. Status: draft. Version: 0.4.0.
 
 ## 1. Purpose
 
@@ -12,7 +12,7 @@ A misread instruction can cause an accident. For this reason, pilots and control
 
 AI work has the same risk. A person writes an instruction. A model interprets it.
 If a word has two meanings, the model picks one. A strong model picks the right
-meaning more frequently than a weak model. Nobody sees the error until the output
+meaning more frequently than a small model. Nobody sees the error until the output
 is wrong.
 
 Readback removes the interpretation step. Each word has one meaning. Each
@@ -84,9 +84,19 @@ use an abbreviation that has two meanings in your domain.
 "several", "large", "recent", or "soon".
 
 > Wrong: Use a sample of recent rows.
-> Right: Use 1,000 rows from the last 7 days.
+> Right: Use 1000 rows from the last 7 days.
 
 Name the unit of each count: rows, groups, keys, files.
+
+Dates, numbers, and percentages read differently from one team to the next. Use these forms:
+
+| Value | Write | Do not write |
+|---|---|---|
+| Date | `2027-01-08` (`YYYY-MM-DD`) | "1/8", "8/1", "next Friday" |
+| Deadline | `2027-01-08 17:00 America/New_York` | "by Friday", "EOD", "ASAP" |
+| Number | `1000`, `1000.5`, "one thousand" | "1.000", "1,000" (they mean different numbers in English and Spanish) |
+| Fraction | `0.5`, "half" | "1/2" (it can be a date) |
+| Percentage | "10% of the monthly cost" | "10% more" |
 
 > Wrong: Count the rows with a repeated key.
 > Right: Count the keys that appear in 2 or more rows.
@@ -131,6 +141,10 @@ keywords of its language pack, for example DEBE in Spanish. (Profile: `prompts`,
 **K2. State the default.** For each input or option, state the value that
 applies when the reader gets no value.
 
+Also state what the reader does when a value is missing. There are three choices:
+ask the user, assume a value and label it (R3), or stop. If the text does not
+choose, the reader asks.
+
 **K3. State the stop condition.** Tell the reader when to stop and what to
 return. Do not write "continue until done".
 
@@ -154,8 +168,9 @@ Refer to the rule by its heading or ID. Two copies of a rule drift apart.
 A step and an output section that give different instructions for the same
 case are two copies of one rule.
 
-**T4. Define inputs and outputs.** For a task, state the inputs, the output
-format, and an example of the output. If an output field has a fixed set of
+**T4. Define inputs and outputs.** For a task, state the inputs, who reads
+the output, the output format and length, and the test that the output must
+pass. Give an example of the output. If an output field has a fixed set of
 values, list all the values. (Profile: `prompts`.)
 
 **T6. Put checks in the steps.** If a check can stop the task or change the
@@ -179,7 +194,7 @@ or two sentences, as you understood it. Use the terms of the request.
 **R2. Use the terms of the request.** If the request says "source table", the
 response says "source table". Do not change the term.
 
-**R3. Label what you did not verify.** Use these three labels only:
+**R3. Label what you did not check.** Use these three labels only:
 
 | Label | Meaning |
 |---|---|

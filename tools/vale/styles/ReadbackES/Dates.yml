@@ -1,0 +1,15 @@
+# W6 (es): fechas, plazos y números que se leen distinto entre equipos.
+extends: existence
+message: "W6: '%s' se puede leer de dos formas. Usa YYYY-MM-DD, una zona horaria o un número sin separadores."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - \bel (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo) que viene\b
+  - \bpara el (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b
+  - \b(?:la semana|el mes) que viene\b
+  - \bfin de (?:mes|semana|día)\b
+  - \ba la brevedad\b
+  - \bcuanto antes\b
+  - \b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b
+  - \b\d{1,3}(?:[.,]\d{3})+\b

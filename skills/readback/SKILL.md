@@ -1,6 +1,6 @@
 ---
 name: readback
-description: Write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback (RB-100), a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
+description: Readback (RB-100) is a controlled language that removes ambiguity for humans and models. Use this skill to write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback, or to find one concept with many names across a repo. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "find synonyms in this repo", "build a TERMS.md", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
 ---
 
 # Readback
@@ -14,14 +14,15 @@ Readback is a controlled language. One term has one meaning. One sentence has on
 | Always, before you start | [readback.md](readback.md) |
 | The text is in Spanish | [lang/es/readback.es.md](lang/es/readback.es.md) |
 | You rewrite or write Spanish text | Also [lang/es/loanwords.md](lang/es/loanwords.md) and [lang/es/avoid.md](lang/es/avoid.md) |
+| The mode `terms`, before the draft `TERMS.md` | [TERMS.template.md](TERMS.template.md) |
 | You need a verb or a replacement for a vague word | English: [vocabulary/verbs.md](vocabulary/verbs.md), [vocabulary/avoid.md](vocabulary/avoid.md). Other languages: `lang/<code>/verbs.md`, `lang/<code>/avoid.md` |
 
 Do not read the other files unless the user asks.
 
 ## Inputs
 
-- The text to write, review, or rewrite.
-- The mode: `write`, `review`, or `rewrite`. Default: `review`.
+- The text to write, review, or rewrite. For the mode `terms`: a folder or a list of files.
+- The mode: `review`, `rewrite`, `write`, or `terms`. Default: `review`.
 - The profile: `docs`, `prompts`, or `responses`. Default: detect it from the text.
 - The project terms: `TERMS.md`, if the project has one. Default: none.
 - The prose language. Default: the language of most sentences of the text.
@@ -33,7 +34,7 @@ Do not read the other files unless the user asks.
 - MUST NOT invent a value. If a value that changes what the reader does is missing, write `[VALUE NEEDED: <what>]`. Do not mark missing values that only affect style, for example the full name of an abbreviation that the reader does not need.
 - If a term has two possible meanings, ask the user. Do not choose.
 - MUST give each finding an impact: `meaning` or `style`. A rule in Part 2 of `readback.md` always gives a `style` finding. A rule in Part 1 gives a `meaning` finding only if the finding passes the two-readers test.
-- MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`.
+- MUST apply the two-readers test to each `meaning` finding: two competent readers of this text could do different things, or a reader cannot act. Write the two readings in the column "Problem". If you cannot name two readings, the finding is not a `meaning` finding. Drop it, or report it as `style`. Exception: in the profile `responses`, a finding for R1, R3, or R4 does not need the two-readers test.
 - MUST NOT ask for behavior in a case that the text does not need to cover. Example: a runbook that says "if fewer than 24 files, stop" does not need a rule for "more than 24 files", unless a step depends on it.
 - MUST NOT report a verb only because it is not in the approved list. Report a verb (W3) only if it has two meanings in the text.
 - When you remove a vague word, keep what it meant as an open question. Example: "the recent rate" becomes "the rate [VALUE NEEDED: how recent]". Do not delete the limit.
@@ -57,7 +58,8 @@ Do not read the other files unless the user asks.
 ### Mode: review
 1. Read the text.
 2. Find each violation. Record the line, the rule ID, the impact, the problem, and the fix.
-3. Return the review in the format of the section "Output". Do not change any file.
+3. For the profile `responses`, check R1, R3, and R4 one by one. A response that does not say what it left undone fails R4, even if it has one reading. Report it as R4, not as W4 or W6.
+4. Return the review in the format of the section "Output". Do not change any file.
 
 ### Mode: rewrite
 1. Run the steps of mode `review`.
@@ -67,12 +69,38 @@ Do not read the other files unless the user asks.
 5. If a requirement is missing, changed, weakened, strengthened, or new, fix the new text. Repeat step 4.
 6. Return the review, the preservation check, and the new text.
 
+### Mode: terms
+Use this mode to find one concept with two or more names across many files (rule W1), and to propose a `TERMS.md`.
+
+1. List the files to read: Markdown, text, prompts, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, and the comments and docstrings in code. Skip generated files, lock files, and folders such as `node_modules`, `.git`, `dist`, and `build`. Do not count the files in these folders anywhere in the output.
+2. Count the files in the list before you read them. If the list has more than 200 files, ask the user which folders to read.
+3. Open each prose file in the list (Markdown, text, prompts). For a code file, a search for its comments and docstrings is enough. MUST NOT skip a file because you think that it is a copy of another file. If you do not read a file, report it as skipped, with the reason.
+4. Collect the nouns and verbs that name a concept of the project.
+5. Group the names that refer to one concept. Examples: "dataset", "source table", and "input"; "run", "execute", and "trigger" for one job action.
+6. For each group, apply the two-readers test: two competent readers could think that the names mean two different things. If they could not, drop the group.
+7. For each group, count the uses of each name and record 2 file locations per name. Before you write a location, search that file and confirm that the name is on that line.
+8. Propose one term for each group. Prefer the name that the code uses, then the most frequent name.
+9. Return the output of the section "Output for terms". Do not change any file.
+
 ### Mode: write
 1. State the task in one sentence (R1).
 2. List the terms that you will use. Use TERMS.md if it exists.
-3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`.
+3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`. This includes lengths, limits, counts, and formats.
 4. Run the mode `review` on your own text. Fix each `meaning` finding.
 5. After the text, list each `[ASSUMED]` value. Ask the user to confirm each one.
+
+## Output for terms
+
+Return a table, with the groups that have the most uses first. In the column "Where", give 2 locations for each name, not for each group:
+
+| Concept | Proposed term | Other names (uses) | Where |
+|---|---|---|---|
+| The table that the pipeline reads | source table | dataset (14), input (6), raw table (3) | source table: `docs/load.md:12`, `src/load.py:3`. dataset: `prompts/check.md:4`, `docs/design.md:20`. input: `docs/runbook.md:7`, `prompts/check.md:9`. raw table: `docs/design.md:31`, `README.md:15` |
+
+Then give the summary line: `<N> files opened, <S> code files searched for comments only, <M> files skipped, <F> files out of scope (other formats, not in skipped folders), <G> groups found.` After the line, give the reason for each group of skipped files.
+Then give a draft `TERMS.md` in the format of [TERMS.template.md](TERMS.template.md), with a "Not:" list for each term.
+If you saw a contradiction between files that is not a group of names, list it after the draft, in a section "Other findings". Give 5 items or fewer, each with its file locations. Do not search for these items.
+Ask the user to confirm each term before anyone changes a file.
 
 ## Output
 

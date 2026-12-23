@@ -1,0 +1,1 @@
+Prepare the weekly cost report for the platform team by Friday. Include the top 10 jobs by cost, and flag any job that costs 1,000 USD or more. If the total grew more than 15%, add a short note on the cause. Use the billing data up to 1/12.

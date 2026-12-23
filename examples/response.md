@@ -12,11 +12,11 @@ Profile: `responses`. Request: "Check why the orders target table has fewer rows
 
 > Task: find why orders_tgt has fewer rows than orders_src.
 >
-> Result: the join to customers drops 1,204 rows. These rows have a customer_id that is
+> Result: the join to customers drops 1204 rows. These rows have a customer_id that is
 > not in customers.
 >
-> - Confirmed: orders_src has 51,204 rows. orders_tgt has 50,000 rows. I ran both counts.
-> - Confirmed: 1,204 rows in orders_src have no match in customers. I ran an anti-join.
+> - Confirmed: orders_src has 51204 rows. orders_tgt has 50000 rows. I ran both counts.
+> - Confirmed: 1204 rows in orders_src have no match in customers. I ran an anti-join.
 > - Assumption: the missing customers are new customers that arrive in the next load.
 >   I did not check the customers load schedule.
 >

@@ -18,7 +18,7 @@ The optional Vale package in `tools/vale/` checks for most of them.
 | Avoid | Write instead |
 |---|---|
 | as needed, when needed, if needed, if necessary, where applicable | "If <condition>, <action>." |
-| appropriate, relevant, applicable, suitable | The criteria: "tables with more than 1,000 rows" |
+| appropriate, relevant, applicable, suitable | The criteria: "tables with more than 1000 rows" |
 | sometimes, usually, often, typically, normally | The condition: "If the file is a CSV, ..." |
 | as appropriate, as required | The condition, or delete the phrase |
 
@@ -39,6 +39,10 @@ The optional Vale package in `tools/vale/` checks for most of them.
 | some, several, various, many, a few | The number or the full list |
 | large, small, big | The threshold: "more than 10 GB" |
 | recent, old, soon, quickly | The time: "in the last 7 days", "in 5 minutes" |
+| by Friday, next week, EOD, ASAP, end of month | A date, a time, and a time zone: "2027-01-08 17:00 America/New_York" |
+| 1/2, 3/4 (as a number) | `0.5`, `0.75`, or "half" |
+| 1.000, 1,000 (as a number) | `1000` or "one thousand" |
+| 10% more, 10% less | The base: "10% of the monthly cost" |
 | etc., and so on, and more | The full list, or "for example:" before a partial list |
 
 ## Unclear words

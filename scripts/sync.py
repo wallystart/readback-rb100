@@ -15,6 +15,9 @@ TARGETS = {
     ),
 }
 
+# Copy the terms template into the skill (the mode `terms` uses its format).
+TARGETS["skills/readback/TERMS.template.md"] = NOTE.replace("/readback.md", "/TERMS.template.md") + (ROOT / "TERMS.template.md").read_text(encoding="utf-8")
+
 # Copy the English vocabulary into the skill.
 for f in sorted((ROOT / "vocabulary").glob("*.md")):
     TARGETS[f"skills/readback/vocabulary/{f.name}"] = NOTE.replace("/readback.md", f"/vocabulary/{f.name}") + f.read_text(encoding="utf-8")
