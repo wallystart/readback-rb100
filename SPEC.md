@@ -12,7 +12,7 @@ A misread instruction can cause an accident. For this reason, pilots and control
 
 AI work has the same risk. A person writes an instruction. A model interprets it.
 If a word has two meanings, the model picks one. A strong model picks the right
-meaning more frequently than a weak model. Nobody sees the error until the output
+meaning more frequently than a small model. Nobody sees the error until the output
 is wrong.
 
 Readback removes the interpretation step. Each word has one meaning. Each
@@ -141,7 +141,7 @@ keywords of its language pack, for example DEBE in Spanish. (Profile: `prompts`,
 **K2. State the default.** For each input or option, state the value that
 applies when the reader gets no value.
 
-Also state what the reader does when a fact is missing. There are three choices:
+Also state what the reader does when a value is missing. There are three choices:
 ask the user, assume a value and label it (R3), or stop. If the text does not
 choose, the reader asks.
 
@@ -194,7 +194,7 @@ or two sentences, as you understood it. Use the terms of the request.
 **R2. Use the terms of the request.** If the request says "source table", the
 response says "source table". Do not change the term.
 
-**R3. Label what you did not verify.** Use these three labels only:
+**R3. Label what you did not check.** Use these three labels only:
 
 | Label | Meaning |
 |---|---|

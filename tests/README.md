@@ -10,7 +10,7 @@ The tests are small. They show a direction. They do not prove a general result.
 | 3. The skill | Does a rewrite keep the content? Does a review invent problems? | [`v03/RESULTS.md`](v03/RESULTS.md) |
 | 4. Audits | A separate Claude Code session that the author started tests the skill on new texts and checks each claim of the README | [`audit/RESULTS.md`](audit/RESULTS.md) |
 | 5. v0.4 draft | The mode `terms` and the rules for dates and numbers | [`v04/RESULTS.md`](v04/RESULTS.md) |
-| 6. Other models | The page of rules with ChatGPT and Gemini | [`other-models/RESULTS.md`](other-models/RESULTS.md) |
+| 6. Other models | The core rules with ChatGPT and Gemini | [`other-models/RESULTS.md`](other-models/RESULTS.md) |
 
 Raw outputs: this repo does not publish the outputs of the tests. It publishes the prompts, the harness, and the input texts of tests 1 to 3.
 
@@ -29,6 +29,6 @@ Raw outputs: this repo does not publish the outputs of the tests. It publishes t
 | The review is not stable. An audit ran one review 5 times: 5, 6, 6, 6, and 7 meaning findings. A real gap (what to do if a restore fails) appeared in 2 of 5 runs. Two findings that the auditor judged as noise appeared in 5 of 5 runs. | Audit of v0.4 | Open. |
 | In the profile `responses`, the review did not apply R4 in 2 of 2 runs. | Audit of v0.4 | The skill now checks R1, R3, and R4 one by one. Not tested again. |
 | The changes to K2 and T4 in v0.4 had no test. | Audit of v0.4 | In part: in test 6, ChatGPT and Gemini applied K2 and T4. |
-| ChatGPT and Gemini, with the page of rules only, invented values in their rewrites. | Test 6 | Fixed: after `readback.md` got rules for a rewrite, both models invented 0 values (1 run each). |
+| ChatGPT and Gemini, with the core rules only, invented values in their rewrites. | Test 6 | Fixed: after `readback.md` got rules for a rewrite, both models invented 0 values (1 run each). |
 | Most tests used one family of models. Test 6 used ChatGPT and Gemini, 1 run each. | All | Open. More tests with other models are welcome. |
 | The Vale styles miss irregular passives and most mixed-language sentences. | Test 4 | Documented as a limit. |

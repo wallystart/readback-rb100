@@ -1,7 +1,7 @@
 # Test with other models, 2026-12-23
 
 The author pasted `readback.md` (v0.4 draft, commit `ef8bc8d`) and [`../v04/dates-prompt.en.md`](../v04/dates-prompt.en.md) into ChatGPT and Gemini,
-and asked for a review. One run per model. The skill was not used: only the page of rules.
+and asked for a review. One run per model. The skill was not used: only the core rules.
 
 ## What both models found
 
@@ -29,7 +29,7 @@ Both models also gave the wrong impact or rule to 1 or more findings. For exampl
 ## Cause and fix
 
 The rule "do not invent a value" was in the skill (`SKILL.md`) only, not in `readback.md`.
-A model that gets only the page of rules does not get this rule.
+A model that gets only the core rules does not get this rule.
 The fix: `readback.md` now has a section "When you review or rewrite a text", with 3 rules.
 The rules: do not invent a value, keep the meaning, and do not choose between two readings.
 
@@ -45,7 +45,7 @@ The author ran the same test again with `readback.md` at commit `4e6038d`. One r
 | Meaning of the original kept | Yes | Yes |
 
 Remaining issues:
-- Gemini reported "Prepare" as a W3 problem only because the verb is not in the list. The skill does not report this, but the page of rules has no such limit.
+- Gemini reported "Prepare" as a W3 problem only because the verb is not in the list. The skill does not report this, but the core rules have no such limit.
 - ChatGPT kept "short note" and wrote "Length: One report". It invented no length, and it left the length unmarked.
 
 ## Limits

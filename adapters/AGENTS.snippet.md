@@ -10,7 +10,7 @@ Response language: the language of the request.
 - Terms: `TERMS.md` in this repo. MUST use only these terms for these concepts.
 - Other languages: `lang/<code>/` in the Readback repo, for example `lang/es/` for Spanish.
 
-If you cannot read the rules file, follow these 6 rules:
+If you cannot read the core rules (`readback.md`), follow these 6 rules:
 1. One term for one concept. Do not use synonyms.
 2. One instruction per sentence. Start with the verb.
 3. If X, do Y. Put the condition first.

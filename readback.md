@@ -27,7 +27,7 @@ The rules have two levels of impact:
 ### Conditions, limits, and outputs
 - S5. Put the condition first: "If X, do Y." One condition per sentence.
 - K1. Each rule uses one keyword: MUST, MUST NOT, SHOULD (give a reason to deviate), SHOULD NOT, MAY (optional). In another language, use the keywords of its pack: DEBE, not MUST.
-- K2. State the default for each input. State what to do when a fact is missing: ask, assume and label the assumption (R3), or stop. If the text does not say, ask.
+- K2. State the default for each input. State what to do when a value is missing: ask, assume and label the assumption (R3), or stop. If the text does not say, ask.
 - K3. State when to stop and what to return.
 - K4. State what is not allowed, with MUST NOT. Give the scope: "MUST NOT write to any table", not "all of this is read-only".
 - T3. State each rule once. A step, a rule, and an output section MUST NOT give different instructions for the same case.

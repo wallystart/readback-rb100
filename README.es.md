@@ -59,15 +59,15 @@ Idioma: es. Idioma de respuesta: es. Código: en.
 
 ## ¿Funciona?
 
-Hicimos cinco pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada lectura corrió en una sesión nueva.
+Hicimos cinco pruebas chicas, todas con modelos de Claude: Haiku, Sonnet y Opus. Cada ejecución fue en una sesión nueva.
 El método, los prompts y los resultados están en [`tests/`](tests/). El repo no publica las salidas completas de las pruebas.
 
-1. **Prompt vago contra prompt Readback.** Haiku leyó cada prompt 3 veces. Con el vago, las 3 lecturas entendieron 3 tareas distintas.
-   Con Readback, las 3 dieron los mismos pasos y las mismas paradas. La firma de la función varió en 1 de 3 lecturas.
+1. **Prompt vago contra prompt Readback.** Haiku leyó cada prompt 3 veces. Con el vago, las 3 ejecuciones entendieron 3 tareas distintas.
+   Con Readback, las 3 dieron los mismos pasos y las mismas paradas. La firma de la función varió en 1 de 3 ejecuciones.
    La versión siguiente del prompt lo corrigió.
-2. **Misma información, estilo libre contra Readback.** Haiku, 3 lecturas por versión. La mayor parte de la mejora viene de la
+2. **Misma información, estilo libre contra Readback.** Haiku, 3 ejecuciones por versión. La mayor parte de la mejora viene de la
    información que las reglas obligan a escribir. El estilo igual cambió el flujo de control. Las paradas en medio de un párrafo
-   llegaron al código en 0 de 3 lecturas. En pasos numerados, en 3 de 3.
+   llegaron al código en 0 de 3 ejecuciones. En pasos numerados, en 3 de 3.
 3. **El skill.** Sonnet ejecutó el skill. Claude Opus comparó 1 de las 3 reescrituras, una spec de datos, con su original.
    La versión final no perdió requisitos ni inventó valores. La primera agregó 1 requisito, y corregimos el skill.
    En 2 textos claros, la primera revisión dio 8 y 4 hallazgos de significado, con ruido. Ajustamos el skill con esos
@@ -76,16 +76,16 @@ El método, los prompts y los resultados están en [`tests/`](tests/). El repo n
    Cada auditoría escribió 4 textos nuevos y probó el skill con ellos.
    - Primera auditoría (v0.3): la reescritura de una spec no perdió ninguno de 18 requisitos. En un runbook claro, según el
      auditor, 3 de 5 hallazgos eran huecos reales y 2 eran ruido. En un prompt vago, la reescritura evitó que Haiku inventara
-     un umbral en 3 de 3 lecturas. Esa reescritura debilitó 3 de 15 requisitos, cambió 1 y agregó 1. El skill listó los 3
+     un umbral en 3 de 3 ejecuciones. Esa reescritura debilitó 3 de 15 requisitos, cambió 1 y agregó 1. El skill listó los 3
      debilitados como preguntas abiertas, no como debilitados.
-   - Segunda auditoría (v0.3.1): en un runbook claro, 1 de 3 hallazgos era ruido. Otra corrida sobre el mismo texto dio 6
+   - Segunda auditoría (v0.3.1): en un runbook claro, 1 de 3 hallazgos era ruido. Otra ejecución sobre el mismo texto dio 6
      hallazgos, y 3 eran ruido. En un prompt vago, la reescritura debilitó 1 de 16 requisitos. Una spec tenía un caso sin
      definir que el skill no encontró.
 
-5. **Borrador v0.4.** El modo `terms` encontró los 4 grupos de sinónimos plantados en un repo de ejemplo de 5 archivos. Las
+5. **Borrador v0.4.** El modo `terms` encontró los 4 grupos de sinónimos plantados en un repo de ejemplo de 5 archivos. En 3 repos reales, uno de ellos este repo, encontró 34 grupos: 15 reales, 14 menores y 5 de ruido. 127 de 130 ubicaciones citadas apuntaban al término. Las
    reglas de fechas y números marcaron cada caso plantado (`para el viernes`, `1/2`, `1.000`, un porcentaje sin base) en 4 de 4
-   corridas. Una auditoría de la v0.4 corrió una revisión 5 veces: dio de 5 a 7 hallazgos de significado, y 4 hallazgos aparecieron
-   en menos de 3 de las 5 corridas.
+   ejecuciones. Una auditoría de la v0.4 corrió una revisión 5 veces: dio de 5 a 7 hallazgos de significado, y 4 hallazgos aparecieron
+   en menos de 3 de las 5 ejecuciones.
 
 Las pruebas son chicas y usan una sola familia de modelos. Los problemas abiertos están en [`tests/`](tests/).
 
@@ -95,7 +95,7 @@ Las pruebas son chicas y usan una sola familia de modelos. Los problemas abierto
   Una spec de datos sigue necesitando la revisión de alguien que conozca los datos.
 - En un texto que ya es claro, encuentra menos. Es lo esperable.
 - Puede marcar ruido. En las auditorías, de 1 a 3 hallazgos de significado en un texto claro eran ruido.
-- Los resultados cambian entre corridas. Dos corridas sobre el mismo texto dieron 3 y 6 hallazgos.
+- Los resultados cambian entre ejecuciones. Dos ejecuciones sobre el mismo texto dieron 3 y 6 hallazgos.
 - Puede no ver un caso que el texto no define.
 - Una reescritura puede debilitar un requisito sin informarlo. Lee la verificación de preservación y compara la reescritura con tu original.
 

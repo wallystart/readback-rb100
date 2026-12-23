@@ -27,7 +27,7 @@ Las reglas tienen dos niveles de impacto:
 ### Condiciones, límites y salidas
 - S5. Pon la condición primero: "Si X, haz Y." Una condición por oración.
 - K1. Cada regla usa una palabra clave: DEBE, NO DEBE, DEBERÍA (da la razón si no lo haces), NO DEBERÍA, PUEDE (opcional). No uses "debería", "podría" ni "habría que" en minúscula en una instrucción.
-- K2. Indica el valor por defecto de cada entrada. Indica qué hacer cuando falta un dato: preguntar, suponer y marcar el supuesto (R3), o detenerse. Si el texto no lo dice, pregunta.
+- K2. Indica el valor por defecto de cada entrada. Indica qué hacer cuando falta un valor: preguntar, suponer y marcar el supuesto (R3), o detenerse. Si el texto no lo dice, pregunta.
 - K3. Indica cuándo parar y qué devolver.
 - K4. Indica lo que no está permitido, con NO DEBE. Da el alcance: "NO DEBE escribir en ninguna tabla", no "todo esto es de solo lectura".
 - T3. Escribe cada regla una sola vez. Un paso, una regla y la sección de salida NO DEBEN dar instrucciones distintas para el mismo caso.

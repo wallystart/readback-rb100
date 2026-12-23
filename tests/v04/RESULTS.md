@@ -27,8 +27,34 @@ Input: [`dates-prompt.en.md`](dates-prompt.en.md).
 Our run found 5 meaning findings. An audit ran the same prompt 2 more times and got 9 and 8. All 3 runs found these 5: "by Friday" (no date, time, or time zone), "1/12" (12 January or 1 December, and the bound), no cost period, "grew more than 15%" (no base), and the scope of "flag any job".
 It reported "1,000 USD" as a style finding, because in this sentence no reader can take two readings.
 
+## Test 3: mode `terms` on 3 real repos
+
+One run per repo, with Claude Sonnet in an isolated session. The author of the tests judged each group. Real: two names for one concept, and a reader can confuse them. Minor: a real variation with low impact. Noise: the names mean different things. We checked each cited location with a text search.
+
+| Repo | Files read | Groups | Real | Minor | Noise | Locations that match |
+|---|---|---|---|---|---|---|
+| [tv-webb-screensaver](https://github.com/wallystart/tv-webb-screensaver) (the author's repo) | 6 | 11 | 4 | 6 | 1 | 50 of 51 |
+| [darkreader](https://github.com/wallystart/darkreader) (fork of Dark Reader, 980 files) | 58 | 13 | 6 | 5 | 2 | 48 of 48 |
+| readback-rb100 (this repo, without `tests/` and generated copies) | 22 | 10 | 5 | 3 | 2 | 29 of 31 |
+
+Examples of real groups:
+- tv-webb-screensaver: a code comment puts the text in a "SIDE PANEL". The README and the code put it in a band below the image. "Original screensaver" means Google's Backdrop in the script and the TV's previous screensaver in the README.
+- darkreader: "Dev Tools" names Dark Reader's own editor for site fixes, and the same docs use "Chrome Dev Tools" for the browser's tools. One site fix has 5 names: "site fix", "fixes for websites", "sites fixes", "Dev Tools fixes", and "fix templates".
+- readback-rb100: `README.es.md` names one test run "lectura", "corrida", and "ejecución". `lang/es/avoid.md` uses "eliminar duplicados", but our Spanish verb list keeps "eliminar" for "delete". `readback.md` has 4 names.
+
+Examples of noise:
+- tv-webb-screensaver: "pool" and "mode" are two concepts. The code says "this mode's pool".
+- readback-rb100: "Assumption" and `[ASSUMED]` are the label and its written form.
+
+The 2 wrong locations in readback-rb100 point to the right line, with another form of the term ("a fact is missing", "weak-reader test"). The wrong location in tv-webb-screensaver points to a line without the term.
+
+In all 3 repos, the skill changed no file and asked the user to confirm each term. For darkreader, the skill asked 8 questions that decide groups, for example whether "v5 Preview" and "new design" are the same interface.
+
+Not tested: the question above 200 files. The prompt for darkreader gave the answer (which folders to read) before the run. The skill used those folders, but its output did not show the question. A new test must give no folders.
+
 ## Limits
 
 - One run per test. The results can change between runs.
 - No test covers the changes to K2 (what to do when a fact is missing) and T4 (reader, length, and test of the output) yet. In 4 audit reviews of prompts, K2 appeared 1 time, and each part of T4 appeared in some runs only.
-- The sample repo is small (5 files). A real repo has more files and more noise.
+- The sample repo is small (5 files). Test 3 adds 3 real repos, with 1 run each. The judgment of real or noise is the author's.
+- In darkreader, the skill read only 58 of 980 files. Groups in other folders can be missing.

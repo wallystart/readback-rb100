@@ -32,7 +32,7 @@ El paquete opcional de Vale en `tools/vale/styles/ReadbackES/` detecta la mayor�
 | asegurarse de, asegurar, garantizar | "Verifica que X. Si X es falso, <acción>." |
 | gestionar, manejar, tratar | La acción: reintentar, omitir, detener, informar |
 | robusto, integral, eficiente, óptimo | La propiedad medible, o borra la palabra |
-| limpiar (datos) | Las reglas: quitar espacios, eliminar duplicados por la clave K |
+| limpiar (datos) | Las reglas: quitar espacios, quitar duplicados por la clave K |
 
 ## Cantidad oculta
 

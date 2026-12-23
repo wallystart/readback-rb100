@@ -1,14 +1,15 @@
 # Changelog
 
 ## v0.4 (draft, branch `v0.4`)
-
+- New `TERMS.md` with the terms of this project. The mode `terms` found the groups in this repo. One term each now for: core rules, run (`ejecución`), small model, and remove duplicates (`quitar duplicados`).
+- Tests: the mode `terms` on 3 real repos (test 3 in `tests/v04/RESULTS.md`).
 - W6: dates as `YYYY-MM-DD`, deadlines with a time zone, numbers without formats that change between languages, percentages with a base.
-- K2: state what to do when a fact is missing: ask, assume and label, or stop. The default is to ask.
+- K2: state what to do when a value is missing: ask, assume and label, or stop. The default is to ask.
 - T4: state who reads the output, its length, and the test that it must pass.
 - Skill: new mode `terms`. It finds one concept with two or more names across a repo and proposes a `TERMS.md`.
 - Vale: new `Dates` rules for English and Spanish.
 - New tests in `tests/v04/` and `tests/other-models/`.
-- `readback.md` has a new section "When you review or rewrite a text": do not invent values, keep the meaning, and do not choose between two readings. A test with ChatGPT and Gemini showed that a model with the page of rules only invents values.
+- `readback.md` has a new section "When you review or rewrite a text": do not invent values, keep the meaning, and do not choose between two readings. A test with ChatGPT and Gemini showed that a model with the core rules only invents values.
 - Fixes from the audit of v0.4: numbers in the examples follow W6, the skill checks R1, R3, and R4 for the profile `responses`, the README states the limits of `terms` and the stability results.
 
 ## v0.3.2 — 2026-12-22

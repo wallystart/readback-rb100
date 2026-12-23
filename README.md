@@ -29,7 +29,7 @@ instructions, or AI responses. Readback applies the same idea to AI work.
 
 AI work has the same problem. You write an instruction. A model interprets it.
 If a word has two meanings, the model chooses one. A strong model chooses well
-more frequently than a weak model. You find the error only when the output is wrong.
+more frequently than a small model. You find the error only when the output is wrong.
 
 Readback moves the work from the model to the text. The goal: each sentence has
 one reading, and each gap in the text becomes an explicit question, not a silent guess.
@@ -56,7 +56,7 @@ The rules have two levels. **Meaning** rules: a violation can make two readers d
 | **L — Languages** | One prose language per text. Code always in English, identifiers in backticks. No mixed sentences. Loanwords only from the language pack. State the response language. |
 | **R — Responses** | Read back the task. Keep the terms of the request. Label Confirmed, Assumption, Unknown. Say what you did not do. Result first. |
 
-- Compact rules (paste into any AI): [`readback.md`](readback.md)
+- Core rules (paste into any AI): [`readback.md`](readback.md)
 - Full spec with examples: [`SPEC.md`](SPEC.md)
 - Approved verbs: [`vocabulary/verbs.md`](vocabulary/verbs.md)
 - Words to avoid: [`vocabulary/avoid.md`](vocabulary/avoid.md)
@@ -110,7 +110,7 @@ The method, the prompts, and the results are in [`tests/`](tests/). The repo doe
      6 findings, and 3 of them were noise. On a vague prompt, the rewrite weakened 1 of 16 requirements. A data spec
      had an undefined case that the skill did not find.
 
-5. **v0.4 draft.** The mode `terms` found 4 of 4 planted synonym groups in a sample repo of 5 files.
+5. **v0.4 draft.** The mode `terms` found 4 of 4 planted synonym groups in a sample repo of 5 files. On 3 real repos, it found 34 groups: 15 real, 14 minor, and 5 noise. 127 of 130 cited locations pointed to the term. One of the 3 repos is this repo.
    The rules for dates and numbers gave a finding for each planted case in 4 of 4 runs.
    The cases were `by Friday`, `1/2`, `1.000`, and a percentage with no base.
    An audit of v0.4 ran one review 5 times. It gave 5 to 7 meaning findings, and 4 findings appeared in fewer than 3 of 5 runs.
@@ -136,7 +136,7 @@ Pick one option. Each option takes less than 2 minutes.
 1. Open [`readback.md`](readback.md). Copy all the text.
 2. Paste it into the custom instructions or the project instructions of your AI tool.
 
-The page of rules is enough for most work. The skill adds more checks for a rewrite: a list of each requirement, and a check that the rewrite keeps each one. We tested an earlier version of the page with ChatGPT and Gemini. Both models found the main problems. Both models also invented values in the rewrite.
+The core rules are enough for most work. The skill adds more checks for a rewrite: a list of each requirement, and a check that the rewrite keeps each one. We tested an earlier version of the core rules with ChatGPT and Gemini. Both models found the main problems. Both models also invented values in the rewrite.
 
 To use it one time, paste the text at the start of the chat.
 For Spanish, use [`lang/es/readback.es.md`](lang/es/readback.es.md).
@@ -163,7 +163,7 @@ and add it as a skill.
 
 Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback". The default mode is `review`: it changes nothing.
 The skill includes the language packs. It detects the language of the text.
-The skill has 4 modes: `review`, `rewrite`, `write`, and `terms`. A review lists each problem with its rule ID. The mode `terms` reads the docs, prompts, and code comments of a repo, finds one concept with two or more names, and proposes a `TERMS.md`. Above 200 files, it asks which folders to read.
+The skill has 4 modes: `review`, `rewrite`, `write`, and `terms`. A review lists each finding with its rule ID. The mode `terms` reads the docs, prompts, and code comments of a repo, finds one concept with two or more names, and proposes a `TERMS.md`. Above 200 files, it asks which folders to read.
 
 ### Optional: lint with Vale
 
