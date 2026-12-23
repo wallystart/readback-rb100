@@ -1,0 +1,14 @@
+# W6: dates, deadlines, and numbers that read differently between teams.
+extends: existence
+message: "W6: '%s' can read in two ways. Use YYYY-MM-DD, a time zone, or a number without separators."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - \bby (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)\b
+  - \b(?:next|this) (?:week|month)\b
+  - \bend of (?:day|week|month)\b
+  - \bEOD\b
+  - \bASAP\b
+  - \b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b
+  - \b\d{1,3}(?:[.,]\d{3})+\b

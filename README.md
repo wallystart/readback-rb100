@@ -156,7 +156,7 @@ and add it as a skill.
 
 Then ask: "Review this prompt with Readback" or "Rewrite this README in Readback". The default mode is `review`: it changes nothing.
 The skill includes the language packs. It detects the language of the text.
-The skill has 3 modes: `write`, `review`, and `rewrite`. A review lists each problem with its rule ID.
+The skill has 4 modes: `review`, `rewrite`, `write`, and `terms`. A review lists each problem with its rule ID. The mode `terms` reads a whole repo, finds one concept with two or more names, and proposes a `TERMS.md`.
 
 ### Optional: lint with Vale
 

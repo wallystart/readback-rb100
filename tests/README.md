@@ -9,6 +9,7 @@ The tests are small. They show a direction. They do not prove a general result.
 | 2. Same information, free style against Readback | Is the gain from the information or from the style? | [`weak-reader/RESULTS.md`](weak-reader/RESULTS.md) |
 | 3. The skill | Does a rewrite keep the content? Does a review invent problems? | [`v03/RESULTS.md`](v03/RESULTS.md) |
 | 4. Audits | A separate Claude Code session that the author started tests the skill on new texts and checks each claim of the README | [`audit/RESULTS.md`](audit/RESULTS.md) |
+| 5. v0.4 draft | The mode `terms` and the rules for dates and numbers | [`v04/RESULTS.md`](v04/RESULTS.md) |
 
 Raw outputs: this repo does not publish the outputs of the tests. It publishes the prompts, the harness, and the input texts of tests 1 to 3.
 

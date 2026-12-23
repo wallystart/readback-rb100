@@ -1,6 +1,6 @@
 ---
 name: readback
-description: Write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback (RB-100), a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
+description: Write, review, or rewrite docs, prompts, specs, agent instructions, and AI responses in Readback (RB-100), or find one concept with many names across a repo, a controlled language that removes ambiguity for humans and models. Works in English and Spanish. Use when the user asks to write or fix a prompt, SKILL.md, AGENTS.md, README, runbook, or spec, or says "readback", "RB-100", "find synonyms in this repo", "build a TERMS.md", "controlled English", "lenguaje controlado", "make this unambiguous", or "standardize this English".
 ---
 
 # Readback
@@ -20,8 +20,8 @@ Do not read the other files unless the user asks.
 
 ## Inputs
 
-- The text to write, review, or rewrite.
-- The mode: `write`, `review`, or `rewrite`. Default: `review`.
+- The text to write, review, or rewrite. For the mode `terms`: a folder or a list of files.
+- The mode: `review`, `rewrite`, `write`, or `terms`. Default: `review`.
 - The profile: `docs`, `prompts`, or `responses`. Default: detect it from the text.
 - The project terms: `TERMS.md`, if the project has one. Default: none.
 - The prose language. Default: the language of most sentences of the text.
@@ -67,12 +67,36 @@ Do not read the other files unless the user asks.
 5. If a requirement is missing, changed, weakened, strengthened, or new, fix the new text. Repeat step 4.
 6. Return the review, the preservation check, and the new text.
 
+### Mode: terms
+Use this mode to find one concept with two or more names across many files (rule W1), and to propose a `TERMS.md`.
+
+1. List the files to read: Markdown, text, prompts, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, and the comments and docstrings in code. Skip generated files, lock files, and folders such as `node_modules`, `.git`, `dist`, and `build`.
+2. If the list has more than 200 files, ask the user which folders to read. Report how many files you read and how many you skipped.
+3. Read each file. Collect the nouns and verbs that name a concept of the project.
+4. Group the names that refer to one concept. Examples: "dataset", "source table", and "input"; "run", "execute", and "trigger" for one job action.
+5. For each group, apply the two-readers test: two competent readers could think that the names mean two different things. If they could not, drop the group.
+6. For each group, count the uses of each name and record 2 file locations per name.
+7. Propose one term for each group. Prefer the name that the code uses, then the most frequent name.
+8. Return the output of the section "Output for terms". Do not change any file.
+
 ### Mode: write
 1. State the task in one sentence (R1).
 2. List the terms that you will use. Use TERMS.md if it exists.
 3. Write the text in Readback. If you choose a value that the user did not give, mark it: `[ASSUMED: <value and reason>]`.
 4. Run the mode `review` on your own text. Fix each `meaning` finding.
 5. After the text, list each `[ASSUMED]` value. Ask the user to confirm each one.
+
+## Output for terms
+
+Return a table, with the groups that have the most uses first:
+
+| Concept | Proposed term | Other names (uses) | Where |
+|---|---|---|---|
+| The table that the pipeline reads | source table | dataset (14), input (6), raw table (3) | `docs/load.md:12`, `prompts/check.md:4` |
+
+Then give the summary line: `<N> files read, <M> files skipped, <G> groups found.`
+Then give a draft `TERMS.md` in the format of `TERMS.template.md`, with a "Not:" list for each term.
+Ask the user to confirm each term before anyone changes a file.
 
 ## Output
 

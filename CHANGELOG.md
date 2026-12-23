@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4 (draft, branch `v0.4`)
+
+- W6: dates as `YYYY-MM-DD`, deadlines with a time zone, numbers without formats that change between languages, percentages with a base.
+- K2: state what to do when a fact is missing: ask, assume and label, or stop. The default is to ask.
+- T4: state who reads the output, its length, and the test that it must pass.
+- Skill: new mode `terms`. It finds one concept with two or more names across a repo and proposes a `TERMS.md`.
+- Vale: new `Dates` rules for English and Spanish.
+- New tests in `tests/v04/`.
+
 ## v0.3.2 — 2026-12-22
 
 Fixes from the second audit. The rules did not change.

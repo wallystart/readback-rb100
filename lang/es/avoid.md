@@ -39,6 +39,10 @@ El paquete opcional de Vale en `tools/vale/styles/ReadbackES/` detecta la mayor�
 | algunos, varios, diversos, muchos, unos pocos | El número o la lista completa |
 | grande, chico, pesado | El umbral: "más de 10 GB" |
 | reciente, pronto, rápido | El tiempo: "en los últimos 7 días", "en 5 minutos" |
+| para el viernes, la semana que viene, fin de mes, a la brevedad, cuanto antes | Fecha, hora y zona horaria: "2027-01-08 17:00 America/Argentina/Buenos_Aires" |
+| 1/2, 3/4 (como número) | `0.5`, `0.75` o "la mitad" |
+| 1.000, 1,000 (como número) | `1000` o "mil" |
+| 10% más, 10% menos | La base: "10% del costo mensual" |
 | etc., entre otros, y demás | La lista completa, o "por ejemplo:" antes de una lista parcial |
 
 ## Palabras poco claras

@@ -17,15 +17,18 @@ Las reglas tienen dos niveles de impacto:
 - W2. DEBE usar los términos de TERMS.md o de la sección Términos, si existe. Si el equipo usa dos idiomas, TERMS.md relaciona cada término con cada idioma y con el identificador del código.
 - W4. NO DEBE usar palabras vagas: debería o podría en minúscula, según corresponda, cuando sea necesario, en lo posible, adecuado, pertinente, correctamente, asegurarse de, gestionar, algunos, varios, etc., y/o.
 - W6. DEBE dar valores exactos: números, nombres, unidades, fechas y límites incluidos o excluidos. Nombra la unidad de cada conteo: filas, grupos, claves.
+  - Fechas: `YYYY-MM-DD`. Un plazo tiene fecha, hora y zona horaria: "2027-01-08 17:00 America/Argentina/Buenos_Aires", no "para el viernes".
+  - Números: ningún formato que cambie entre idiomas. Escribe `1000` o "mil", no "1.000" ni "1,000". Escribe `0.5` o "la mitad", no "1/2".
+  - Porcentajes: nombra la base. "10% del costo mensual", no "10% más".
 
 ### Condiciones, límites y salidas
 - S5. Pon la condición primero: "Si X, haz Y." Una condición por oración.
 - K1. Cada regla usa una palabra clave: DEBE, NO DEBE, DEBERÍA (da la razón si no lo haces), NO DEBERÍA, PUEDE (opcional). No uses "debería", "podría" ni "habría que" en minúscula en una instrucción.
-- K2. Indica el valor por defecto de cada entrada.
+- K2. Indica el valor por defecto de cada entrada. Indica qué hacer cuando falta un dato: preguntar, suponer y marcar el supuesto (R3), o detenerse. Si el texto no lo dice, pregunta.
 - K3. Indica cuándo parar y qué devolver.
 - K4. Indica lo que no está permitido, con NO DEBE. Da el alcance: "NO DEBE escribir en ninguna tabla", no "todo esto es de solo lectura".
 - T3. Escribe cada regla una sola vez. Un paso, una regla y la sección de salida NO DEBEN dar instrucciones distintas para el mismo caso.
-- T4. Para una tarea, indica las entradas, el formato de salida y un ejemplo de salida. Lista todos los valores de un campo con valores fijos.
+- T4. Para una tarea, indica las entradas, quién lee la salida, el formato y la extensión de la salida, y la prueba que la salida debe pasar. Da un ejemplo de salida. Lista todos los valores de un campo con valores fijos.
 - T6. Si una verificación puede detener la tarea o cambiar el paso siguiente, escríbela como un paso numerado, en el lugar donde ocurre.
 
 ### Idiomas y código
