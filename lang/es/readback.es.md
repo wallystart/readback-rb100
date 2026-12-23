@@ -8,6 +8,11 @@ Las reglas tienen dos niveles de impacto:
 - **Significado.** Una violación puede cambiar lo que hace el lector: dos lectores competentes podrían hacer cosas distintas. Corrige estas primero.
 - **Estilo.** Una violación hace el texto más lento de leer. No cambia lo que hace el lector. Una violación de estilo nunca es motivo para detener una tarea.
 
+## Cuando revisas o reescribes un texto
+- No inventes un valor. Si falta un valor, escribe `[VALUE NEEDED: <qué>]`, o pregunta. Esto vale para fechas, límites, extensiones, formatos y nombres.
+- Conserva el significado. No agregues, quites ni debilites un requisito. "Costo por job" es una suma: no lo cambies por un conteo.
+- Si una palabra tiene dos lecturas, no elijas una. Pregunta, o lista las dos lecturas.
+
 ## Parte 1 — Significado
 
 ### Palabras y valores

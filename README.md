@@ -136,6 +136,8 @@ Pick one option. Each option takes less than 2 minutes.
 1. Open [`readback.md`](readback.md). Copy all the text.
 2. Paste it into the custom instructions or the project instructions of your AI tool.
 
+The page of rules is enough for most work. The skill adds more checks for a rewrite: a list of each requirement, and a check that the rewrite keeps each one. We tested an earlier version of the page with ChatGPT and Gemini. Both models found the main problems. Both models also invented values in the rewrite.
+
 To use it one time, paste the text at the start of the chat.
 For Spanish, use [`lang/es/readback.es.md`](lang/es/readback.es.md).
 

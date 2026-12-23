@@ -10,6 +10,11 @@ The rules have two levels of impact:
 - **Meaning.** A violation can change what the reader does: two competent readers could do different things. Fix these first.
 - **Style.** A violation makes the text slower to read. It does not change what the reader does. A style violation is never a reason to stop a task.
 
+## When you review or rewrite a text
+- Do not invent a value. If a value is missing, write `[VALUE NEEDED: <what>]`, or ask. This applies to dates, limits, lengths, formats, and names.
+- Keep the meaning. Do not add, remove, or weaken a requirement. "Cost per job" is a sum: do not change it to a count.
+- If a word has two readings, do not choose one. Ask, or list both readings.
+
 ## Part 1 — Meaning
 
 ### Words and values
